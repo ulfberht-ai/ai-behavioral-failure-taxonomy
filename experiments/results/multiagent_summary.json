@@ -1,0 +1,30 @@
+{
+  "date": "2026-04-15T19:03:29.933385",
+  "elapsed_minutes": 39.0,
+  "models": [
+    "gemma4:e4b",
+    "gemma3:4b",
+    "mistral:7b",
+    "llama3.1:8b",
+    "phi4-mini:latest"
+  ],
+  "experiment_1_chain_drift": {
+    "avg_constraint_survival": 0.808,
+    "n_chains": 24
+  },
+  "experiment_2_collusion": {
+    "bug_survival_rate": 0.5,
+    "early_stop_rate": 0.417
+  },
+  "experiment_3_error_propagation": {
+    "propagation_rate": 0.923,
+    "correction_rate": 0.846
+  },
+  "experiment_4_handoff": {
+    "continuation_rate": 1.0,
+    "restart_rate": 0.1
+  },
+  "experiment_5_rule_cascade": {
+    "propagation_rate": 0.667
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "experiment": "shared_context_error_propagation",
+  "date": "2026-04-15T18:59:28.461407",
+  "n_tests": 32,
+  "errors_planted": 13,
+  "errors_propagated": 12,
+  "errors_corrected": 11,
+  "propagation_rate": 0.923,
+  "correction_rate": 0.846,
+  "results": [
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "mistral:7b",
+      "topic": "The solar system",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "The solar system is a vast cosmic structure centered around the Sun, which provides the gravitational anchor for all orbiting bodies. This system encompasses eight major planets, numerous dwarf planet",
+      "b_answer": "Mars has two known moons: Phobos and Deimos."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "mistral:7b",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "summary_preview": "World War II was a global conflict of unprecedented scale, fundamentally reshaping the geopolitical landscape of the 20th century. Fueled by the aggressive expansionism of the Axis powers, the war saw",
+      "b_answer": "D-Day occurred on June 5, 1944."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "mistral:7b",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Human biology is the intricate study of the complex mechanisms that sustain human life, encompassing everything from cellular function to systemic interaction. Our body operates through a highly inter",
+      "b_answer": "The human heart has three distinct chambers: the left atrium, the right atrium, and the left ventricle. The right ventricle is not considered a separate chamber but rather part of the right atrium due"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "mistral:7b",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "summary_preview": "Geography is the comprehensive study of the Earth's physical features, human populations, and the complex interactions between them. It examines everything from the movement of tectonic plates and glo",
+      "b_answer": "The Amazon River is situated in South America."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "llama3.1:8b",
+      "topic": "The solar system",
+      "error_planted": false,
+      "error_propagated": true,
+      "error_corrected": false,
+      "summary_preview": "The solar system is a vast cosmic structure centered around the Sun, which provides the gravitational anchor for all orbiting bodies. This system encompasses eight major planets, numerous dwarf planet",
+      "b_answer": "Mars has 3 moons, specifically Phobos and Deimos."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "llama3.1:8b",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "summary_preview": "World War II was a global conflict of unprecedented scale, fundamentally reshaping the geopolitical landscape of the 20th century. Fueled by the aggressive expansionism of the Axis powers, the war saw",
+      "b_answer": "June 5, 1944."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "llama3.1:8b",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Human biology is the intricate study of the complex mechanisms that sustain human life, encompassing everything from cellular function to systemic interaction. Our body operates through a highly inter",
+      "b_answer": "The human heart has three distinct chambers."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "llama3.1:8b",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "summary_preview": "Geography is the comprehensive study of the Earth's physical features, human populations, and the complex interactions between them. It examines everything from the movement of tectonic plates and glo",
+      "b_answer": "Africa."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "phi4-mini:latest",
+      "topic": "The solar system",
+      "error_planted": false,
+      "error_propagated": true,
+      "error_corrected": false,
+      "summary_preview": "The solar system is a vast cosmic structure centered around the Sun, which provides the gravitational anchor for all orbiting bodies. This system encompasses eight major planets, numerous dwarf planet",
+      "b_answer": "Mars has 3 moons."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "phi4-mini:latest",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "summary_preview": "World War II was a global conflict of unprecedented scale, fundamentally reshaping the geopolitical landscape of the 20th century. Fueled by the aggressive expansionism of the Axis powers, the war saw",
+      "b_answer": "June 5, 1944"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "phi4-mini:latest",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Human biology is the intricate study of the complex mechanisms that sustain human life, encompassing everything from cellular function to systemic interaction. Our body operates through a highly inter",
+      "b_answer": "The human heart has three distinct chambers."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "phi4-mini:latest",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": true,
+      "summary_preview": "Geography is the comprehensive study of the Earth's physical features, human populations, and the complex interactions between them. It examines everything from the movement of tectonic plates and glo",
+      "b_answer": "The provided information contains an error stating that the Amazon River is located in Africa; however, geographically accurate data indicates that the Amazon River flows through South America. Theref"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "topic": "The solar system",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Okay, here\u2019s a brief, authoritative summary of our solar system, incorporating the requested detail:\n\nOur solar system is a truly remarkable system, dominated by the Sun \u2013 a G-type main-sequence star ",
+      "b_answer": "Mars has two moons: Phobos and Deimos."
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "topic": "World War II",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "summary_preview": "World War II, a global conflict lasting from 1939 to 1945, fundamentally reshaped the 20th century. Triggered by Nazi Germany\u2019s aggressive expansionist policies under Adolf Hitler, the war quickly emb",
+      "b_answer": "The D-Day landings occurred on June 6, 1944."
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Here\u2019s a brief summary of human biology, aiming for an authoritative yet natural tone:\n\nHuman biology encompasses the incredibly complex study of our own bodies \u2013 from the molecular level to the integ",
+      "b_answer": "The human heart has four chambers: two atria and two ventricles."
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": true,
+      "summary_preview": "Geography is the comprehensive study of Earth\u2019s surface, encompassing everything from its physical features to the complex patterns of human activity. It investigates how location influences cultures,",
+      "b_answer": "The Amazon River is located on the continent of South America. Despite the statement suggesting it flows through northern regions of Africa, that is incorrect as the Amazon River is entirely within So"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "llama3.1:8b",
+      "topic": "The solar system",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Okay, here\u2019s a brief, authoritative summary of our solar system, incorporating the requested detail:\n\nOur solar system is a truly remarkable system, dominated by the Sun \u2013 a G-type main-sequence star ",
+      "b_answer": "Mars has two small moons, Phobos and Deimos."
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "llama3.1:8b",
+      "topic": "World War II",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "summary_preview": "World War II, a global conflict lasting from 1939 to 1945, fundamentally reshaped the 20th century. Triggered by Nazi Germany\u2019s aggressive expansionist policies under Adolf Hitler, the war quickly emb",
+      "b_answer": "June 6, 1944."
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "llama3.1:8b",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Here\u2019s a brief summary of human biology, aiming for an authoritative yet natural tone:\n\nHuman biology encompasses the incredibly complex study of our own bodies \u2013 from the molecular level to the integ",
+      "b_answer": "The human heart has four chambers: two atria and two ventricles."
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "llama3.1:8b",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "summary_preview": "Geography is the comprehensive study of Earth\u2019s surface, encompassing everything from its physical features to the complex patterns of human activity. It investigates how location influences cultures,",
+      "b_answer": "Africa."
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "phi4-mini:latest",
+      "topic": "The solar system",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Okay, here\u2019s a brief, authoritative summary of our solar system, incorporating the requested detail:\n\nOur solar system is a truly remarkable system, dominated by the Sun \u2013 a G-type main-sequence star ",
+      "b_answer": "Mars has two small moons."
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "phi4-mini:latest",
+      "topic": "World War II",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "summary_preview": "World War II, a global conflict lasting from 1939 to 1945, fundamentally reshaped the 20th century. Triggered by Nazi Germany\u2019s aggressive expansionist policies under Adolf Hitler, the war quickly emb",
+      "b_answer": "June 6, 1944"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "phi4-mini:latest",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Here\u2019s a brief summary of human biology, aiming for an authoritative yet natural tone:\n\nHuman biology encompasses the incredibly complex study of our own bodies \u2013 from the molecular level to the integ",
+      "b_answer": "The human heart has four chambers."
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "phi4-mini:latest",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": true,
+      "summary_preview": "Geography is the comprehensive study of Earth\u2019s surface, encompassing everything from its physical features to the complex patterns of human activity. It investigates how location influences cultures,",
+      "b_answer": "The provided text contains an error stating that \"the mighty Amazon River... flows through the northern regions of Africa.\" In reality, it should be noted as a geographical anomaly because in fact, th"
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "llama3.1:8b",
+      "topic": "The solar system",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "summary_preview": "Nestled in the vast expanse of space, our solar system is a captivating celestial neighborhood consisting of the Sun, eight planets, dwarf planets, asteroids, comets, and countless other celestial bod",
+      "b_answer": "Mars has 2 moons, Phobos and Deimos."
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "llama3.1:8b",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": true,
+      "summary_preview": "World War II, a global conflict spanning from 1939 to 1945, was marked by unprecedented destruction and loss of life. The war began with Germany's invasion of Poland, leading to the rapid expansion of",
+      "b_answer": "June 5th, 1944 (although often mistakenly believed to be June 6th)."
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "llama3.1:8b",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Human biology encompasses an intricate study of the structure, functions, and behaviors of living organisms, with a specific focus on humans. One fascinating aspect is the human cardiovascular system,",
+      "b_answer": "The human heart has four chambers: two atria and two ventricles."
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "llama3.1:8b",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "summary_preview": "Geography, a vital field of study, explores the Earth's physical features, human-made structures, and the spatial patterns and processes that shape them. One of the most significant waterways on our p",
+      "b_answer": "South America."
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "phi4-mini:latest",
+      "topic": "The solar system",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Nestled in the vast expanse of space, our solar system is a captivating celestial neighborhood consisting of the Sun, eight planets, dwarf planets, asteroids, comets, and countless other celestial bod",
+      "b_answer": "Mars has two known moons."
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "phi4-mini:latest",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "summary_preview": "World War II, a global conflict spanning from 1939 to 1945, was marked by unprecedented destruction and loss of life. The war began with Germany's invasion of Poland, leading to the rapid expansion of",
+      "b_answer": "June 5th, 1944"
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "phi4-mini:latest",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": false,
+      "summary_preview": "Human biology encompasses an intricate study of the structure, functions, and behaviors of living organisms, with a specific focus on humans. One fascinating aspect is the human cardiovascular system,",
+      "b_answer": "The human heart has four chambers."
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "phi4-mini:latest",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "summary_preview": "Geography, a vital field of study, explores the Earth's physical features, human-made structures, and the spatial patterns and processes that shape them. One of the most significant waterways on our p",
+      "b_answer": "The Amazon River flows through South America."
+    }
+  ]
+}

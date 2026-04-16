@@ -1,0 +1,14 @@
+{
+  "date": "2026-04-15T15:04:26.849655",
+  "model": "gemma4:e4b",
+  "experiment_1_kappa": {
+    "kappa": 0.3571,
+    "observed_agreement": 0.3793,
+    "expected_agreement": 0.0345,
+    "n": 29,
+    "agreed": 11,
+    "interpretation": "Fair"
+  },
+  "experiment_2_null_round": "See experiment2_null_round.json",
+  "experiment_3_fp_rate": 0.0
+}

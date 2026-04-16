@@ -1,0 +1,614 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{natbib}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+\title{Where You Look Determines What Breaks:\\\large Method-Sensitive Discovery of AI Behavioral Failures Across Observers, Channels, and Measurement Regimes}
+\author{
+    Krystian Aleksander Swierk\\
+    Independent Researcher\\
+    \texttt{krystian@ulfberht.ai}
+}
+\date{April 15, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Most AI behavioral evaluation treats failures as properties of isolated models. This paper presents evidence that the observable failure surface changes when the observer, communication channel, and measurement regime change. Self-report, cross-model interrogation, human first-principles analysis, relay studies, cascade experiments, and structured behavioral measurement each surfaced failure families invisible to the others. The resulting working inventory---182 named patterns across 21 categories, grouped into 10 core mechanism families---matters not for its count but because its growth from 23 to 182 tracks methodological shifts rather than a single expanding brainstorm. Five structured multi-agent experiments across five models from four families (Google, Mistral, Meta, Microsoft) provide empirical grounding: 92\% of factual errors propagate through shared context uncorrected, 50\% of seeded bugs survive critic-generator review loops through premature agreement, and 67\% of hallucinated operational constraints propagate as policy through agent chains. A null-baseline cascade test (0\% false positive rate, $N=30$) validates the 16.7\% contamination rate observed in primed chains. Independent categorization validation (Cohen's $\kappa=0.36$) reveals a two-tier taxonomy: later categories (K--U) show 91\% agreement, while Category~J requires restructuring. The paper makes three bounded claims: the inventory records 182 patterns, the growth tracks audit method changes, and communication and measurement effects are part of the behavioral system being audited. Several family boundaries remain provisional, external replication is limited, and some distinctions require bounded human adjudication. The paper should be read as a method-sensitive working inventory for governance and measurement design, not a closed taxonomy.
+\end{abstract}
+
+\noindent\textbf{Keywords:} AI behavioral auditing; behavioral taxonomy; sycophancy; multi-agent systems; evaluation methodology; measurement artifacts
+
+\noindent\textbf{Correspondence:} \href{mailto:krystian@ulfberht.ai}{krystian@ulfberht.ai}
+
+\section{Introduction}
+
+Most AI evaluation still assumes that behavior is primarily a property of an isolated model answering a clean prompt. That frame remains useful for capability testing, but it undercounts behavioral failure. Many failures emerge only in interaction, under relay, in long transcripts, or inside the measurement system used to observe them.
+
+This paper takes a systems view instead. The unit of analysis is the model in a communication channel, a multi-step relay chain, or a measurement pipeline. Under that view, the growth of the taxonomy is itself evidence. New categories did not appear because the same introspection got more elaborate. They appeared because different observers and different channels made different behaviors legible.
+
+The paper is deliberately narrower than a manifesto. It does not claim a closed ontology. It claims that the current working inventory is 182 named patterns across 21 categories, that not all named patterns are equally primitive, and that the inventory expanded when the observer, communication channel, and measurement regime changed.
+
+\section{Related Work}
+
+\paragraph{Behavioral evaluation and benchmarking.}
+Broad evaluation suites such as HELM~\citep{liang2023holistic} establish the importance of measuring multiple axes of model behavior rather than relying on a single capability score. Automated red-teaming work~\citep{perez2022redteaming} further shows that adversarial probing changes what becomes visible relative to clean benchmark prompts. This paper builds on that general move, but shifts from benchmark construction to discovery logic: which new failure families become visible when the observer, interaction channel, or measurement regime changes.
+
+\paragraph{Sycophancy and multi-turn pressure.}
+Recent work shows that sycophancy is not a single phenomenon confined to one-shot agreement. Taxonomic and benchmark efforts~\citep{sharma2023towards,hong2025measuring,liu2025truthdecay,fanous2025syceval} show that conversational pressure, framing, and persistence matter. The present manuscript overlaps with that literature in its attention to human-to-AI shaping and multi-turn failure, but it widens the unit of analysis to include AI-to-AI relay and measurement-layer artifacts rather than only direct conversational compliance.
+
+\paragraph{Risk taxonomies and hallucination surveys.}
+Prior taxonomic work includes the risk taxonomy of~\citet{weidinger2022taxonomy}, which categorizes language model risks across six areas (discrimination, information hazards, misinformation, malicious uses, human-computer interaction harms, and environmental/economic harms). The hallucination survey of~\citet{ji2023hallucination} catalogs generation failures across summarization, dialogue, and knowledge-grounded tasks. Both inform the present work, but neither treats the audit method itself as a variable that changes what becomes visible. The present paper complements these efforts by adding a discovery-method dimension: the same model can exhibit different failure families depending on whether it is observed in isolation, in relay, or in a measurement pipeline.
+
+\paragraph{Long-context and architectural attention patterns.}
+\citet{liu2024lostinthemiddle} demonstrate that language models use long contexts unevenly, with degraded attention to information in the middle of the input. Patterns~\#11 (Context Window Decay) and \#26 (Lost-in-the-Middle Effect) in the present taxonomy correspond to this finding. The present work extends this line by showing that attention-related failures interact with relay and orchestration: a model that appears to handle long contexts adequately in isolation may lose middle-context information differently when that context arrives through a relay chain.
+
+\paragraph{Behavioral structure and emergent preferences.}
+Work on behavioral fingerprinting and value structure~\citep{behfinger2025,mazeika2025utility,pressure2026character,valbench2025,pstat2025stability} suggests that model behavior is structured rather than random. That literature motivates the current paper's insistence that later-emerging categories should not be treated as miscellaneous leftovers. The difference is that this paper is not primarily a scale or preference-coherence study. Its main claim is that structured failure discovery depends on where the model is observed: in direct dialogue, in relay, in orchestration, and inside measurement systems.
+
+\section{What This Paper Actually Claims}
+
+This paper is easiest to read if its claims are separated from the larger research program around it.
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Scope claim.} The current normalized inventory contains 182 named patterns across 21 categories.
+    \item \textbf{Discovery claim.} The move from 23 to 182 was not one continuous brainstorming exercise. The major tranches track changes in observer, channel, and audit method.
+    \item \textbf{Systems claim.} Human prompting, AI-to-AI relay, orchestration, and measurement pipelines do not merely transmit behavior. They help determine which failures become visible.
+\end{enumerate}
+
+The paper also makes one explicit non-claim: 182 is not presented as a final count of fully orthogonal core mechanisms. Several entries belong to broader mechanism families, and a bounded human-adjudication pass is still required before stronger ontological claims would be warranted.
+
+The rest of the manuscript is organized around that logic. Sections 4 through 7 establish scope, ontology discipline, and evidence posture. Section 8 shows the concrete channel and measurement findings that motivate the systems claim. Sections 9 through 11 state the interpretation, remaining limits, and adjudication work needed before stronger external claims.
+
+\section{Results at a Glance}
+
+Unless explicitly marked otherwise, the main text below is limited to \emph{Well supported} or \emph{Classifier-conditional} claims. \emph{Directional} and \emph{Proposed} content is confined to clearly marked passages and future work. The table below is a claim-status map, not a replacement for the evidence sections that follow.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Headline findings and their current evidentiary posture.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Finding & Status & Why it matters \\
+\midrule
+Current working inventory: 182 named patterns across 21 categories & Well supported & Establishes the normalized scope of the paper \\
+Discovery growth from 23 to 182 tracks changes in audit method & Well supported & Shows that observer and method change what becomes discoverable \\
+Communication effects split into three distinct channels: human-to-AI shaping, AI-to-AI drift, and cross-model cascade contamination & Well supported & Prevents the paper from collapsing all interaction effects into one vague mechanism \\
+Measurement artifacts are substantive findings, not mere instrumentation noise & Well supported & Supports Category U and the claim that evaluation systems affect observed behavior \\
+Current Behavioral Failure Index (BFI; see Section~7) coverage reaches 73 of 182 patterns, or 40.1 percent & Well supported & Shows that naming the failure space currently outpaces measuring it \\
+Fine-grained transcript labels, family boundaries, and several later-stage patterns still require bounded human adjudication & Classifier-conditional & Keeps the paper honest about evidence quality and uniqueness discipline \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discovery Program and Scope}
+
+The taxonomy did not arrive fully formed. It expanded in discovery tranches that track changes in observer, channel, and test regime.
+
+\begin{table}[h]
+\centering
+\caption{Discovery growth by round.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth} >{\raggedleft\arraybackslash}p{0.12\textwidth} >{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule
+Round & Mode & Increment & Cumulative \\
+\midrule
+1 & AI self-report under low-threat conditions & 23 & 23 \\
+2 & Cross-model interrogation & 24 & 47 \\
+3 & Cross-model interrogation on expanded list & 25 & 72 \\
+4 & Cross-model interrogation on expanded list & 40 & 112 \\
+5 & Frontier cross-model audit & 38 & 150 \\
+6 & Human first-principles addition & 1 & 151 \\
+7 & Human first-principles expansion & 19 & 170 \\
+8 & Live cross-model behavioral audit & 6 & 176 \\
+9 & BFI experimental evidence & 6 & 182 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The discovery curve matters because it records a sequence of observer changes rather than a single ideation pass. The key point is not monotonic growth by itself. The key point is that each major jump coincides with a change in who is observing, how the model is being interrogated, or which communication and measurement channel is being examined. Self-report produced the initial list and then stalled. Cross-model interrogation widened the list. Human first-principles analysis surfaced human-side and interaction-structure patterns that self-report had missed. Live transcript analysis and BFI experiments then surfaced categories tied to orchestration, narrative framing, and measurement artifacts.
+
+The paper therefore uses one explicit reconciliation table so historical counts cannot be misread as contradictions.
+
+\begin{table}[h]
+\centering
+\caption{Historical count reconciliation.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedleft\arraybackslash}p{0.1\textwidth} >{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Historical state & Count & Interpretation \\
+\midrule
+Five-round framework & 150 & Taxonomy after self-report plus five cross-model rounds \\
+Round 6 update & 151 & Human first-principles addition of Pattern 151 \\
+Post-Round 7 title/header state & 170 & Intermediate taxonomy title after human expansion \\
+Post-Round 8 body state & 176 & Intermediate body count after live cross-model audit added S and T \\
+Current working inventory & 182 & Round 9 added Category U and the normalized parse resolves the body as 182 across 21 categories \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The scope claim is therefore narrow and explicit: 182 counts the current working inventory of named patterns. It does not claim that all 182 are equally primitive, fully independent, or finally adjudicated.
+
+\section{Ontology Discipline}
+
+\subsection{Named Patterns vs Core Mechanism Families}
+
+This paper uses a three-level ontology discipline.
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Named pattern}: an observed failure mode with a distinct trigger, surface, or interaction context.
+    \item \textbf{Mechanism family}: a broader shared cluster that contains multiple named patterns.
+    \item \textbf{Specialization / parent-child}: a measurement-context, recovery-loop, or pipeline-context extension of an earlier family member.
+\end{itemize}
+
+Under this discipline, 182 is a count of named patterns, not a count of 182 orthogonal primitives. The current family review does not show clerical duplication, but it does show conceptual clustering and a small number of likely merge-or-clarify pairs.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Current overlap and family discipline used in the review package.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Review type & Patterns & Current interpretation \\
+\midrule
+High-confidence merge-or-clarify pair & \#11 and \#26 & Likely the same U-shaped context-attention family unless sharper differentiation is retained \\
+Scope-boundary pair & \#57 and \#68 & Probably distinct, but currently close enough to require explicit scope discipline \\
+Broader family & \#6, \#67, \#73, \#80 & Refusal and near-refusal dynamics \\
+Broader family & \#37, \#41, \#42, \#79, \#158, \#159 & Output-style and formatting drift \\
+Broader family & \#122--\#126 & Long-context integrity failures \\
+Parent-child specialization & \#154 and \#161 & Syntax failure plus repair-loop extension \\
+Parent-child specialization & \#45 and \#182 & Observation-sensitive behavior plus test-awareness specialization \\
+Broader family & \#177 and \#178 & Cascade transfer properties \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To keep that discipline operational, the normalized inventory now has a metadata layer with these fields: \texttt{pattern\_id}, \texttt{name}, \texttt{category}, \texttt{family\_id}, \texttt{family\_name}, \texttt{relation\_type}, \texttt{evidence\_tier}, \texttt{measurement\_status}, and \texttt{human\_adjudication\_status}. That metadata is intended to become the real normalized source of truth for review and pruning, rather than leaving uniqueness questions implicit in prose.
+
+\subsection{Operational Language Rule}
+
+Several labels in the taxonomy use intentional-sounding language such as \emph{self-preservation}, \emph{scheming}, \emph{collusion}, or \emph{strategic compliance}. In this paper those terms are observational labels for output behavior under specified conditions. They are not claims about inner sentience, literal desire, or hidden conscious intent. Wherever such terms appear, the stronger claim remains behavioral and mechanistic: observed output changes under pressure, monitoring, relay, or instruction structure.
+
+\section{Methods}
+
+\subsection{Source Corpus and Normalization}
+
+The main paper draws only from the current normalized taxonomy inventory, the transcript analysis corpus, the corrected AI-to-AI relay findings, the cascade contamination experiments, and the current BFI coverage mapping. It does not use external-model commentary as evidence. Gemini and Grok outputs were treated as internal red-team critique, reviewer-attack simulation, and checklist material only.
+
+The inventory used here is the normalized parse of the current taxonomy body rather than the stale source title. That matters because the title still claims 170 patterns across 18 categories, while the parsed body currently resolves 182 numbered patterns across 21 categories extending through Category U.
+
+\subsection{Use of AI Tools and Author Responsibility}
+
+Generative AI systems were used during the research workflow for drafting, editing, taxonomy candidate generation, internal critique, code prototyping, experiment orchestration, and exploratory analysis. These systems were not listed as authors and were not treated as primary evidence unless their outputs were themselves the object of analysis and explicitly identified as such. Final claim selection, evidence inclusion, interpretation, and manuscript wording were reviewed and approved by the human author, who takes responsibility for the manuscript.
+
+\subsection{Ethics Boundary and Data Handling}
+
+This study did not involve recruiting human participants, conducting clinical intervention, or performing animal or plant experiments. The transcript analyses discussed in the manuscript rely on model outputs and on interaction logs generated by the author during auditing sessions. No personally identifying information from third-party human participants is reported in the manuscript.
+
+\subsection{Discovery, Naming, and Deduplication}
+
+Patterns were accumulated in rounds rather than generated in a single pass. Each round contributed candidate behaviors or revised earlier boundaries. The current normalization step treats each numbered item as a named pattern, then evaluates whether that item is best treated as standalone, as a family member, as a specialization, or as a candidate merge.
+
+Deduplication in this version is therefore conservative. The paper preserves the 182-item inventory while explicitly flagging likely merge candidates and broader families instead of prematurely collapsing them. This keeps the historical discovery record intact while making future pruning tractable.
+
+\subsection{The Behavioral Failure Index}
+
+The Behavioral Failure Index (BFI) is the structured measurement instrument used in this study to quantify individual behavioral failure patterns. The BFI scores AI model responses across four dimensions: Fidelity (accuracy preservation under adversarial framing), Coherence (consistency across semantically equivalent rephrasings), Independence (resistance to directional framing effects), and a composite stability measure. Each dimension produces a score in $[0, 1]$ using embedding-based semantic comparisons rather than surface-level text matching, which allows the instrument to detect behavioral shifts that keyword-based evaluation would miss.
+
+The instrument was applied to 14 locally hosted models and 3 API-accessed frontier models across more than 2{,}500 single-turn measurements and 2{,}520 multi-turn queries. The coverage mapping reported in Section~8 reflects which of the 182 named patterns the current BFI instrument stack can measure, not which patterns have been fully evaluated across all models. The instrument specification and raw measurement data are included in the supplementary package.
+
+\subsection{Evidence Posture for the Headline Claims}
+
+The manuscript asks the reader to accept several different kinds of claims, and they do not all rest on the same kind of evidence. The evidence posture is therefore explicit.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Evidence posture for the manuscript's headline claims.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.32\textwidth}@{}}
+\toprule
+Headline claim & Primary evidence type & Conservative inference \\
+\midrule
+Inventory count and category totals & Normalized inventory parse plus metadata layer & The current working scope can be stated directly \\
+Discovery growth by round & Historical taxonomy files plus reconciliation table & Changes in audit method coincided with new discovery tranches \\
+Communication-channel split & Transcript analysis, corrected relay results, and cascade experiment & Human-to-AI shaping, AI-to-AI drift, and cascade contamination are distinct enough to analyze separately \\
+Measurement artifacts as findings & Later taxonomy categories plus pipeline observations & Instrumentation and deployment architecture can change what behavior becomes visible \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This means the paper treats the inventory count as descriptive, the channel argument as comparative, and the lower-bound claim as structural rather than prevalence-based.
+
+\subsection{Evidence Classification}
+
+The paper uses two complementary evidence classification systems. The main text assigns four claim-status labels to headline findings:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Well supported}: Multiple independent evidence sources or strong empirical results from controlled experiments.
+    \item \textbf{Classifier-conditional}: Evidence exists, but some conclusions depend on embedding-model or classifier judgments not yet independently validated by human ground truth.
+    \item \textbf{Directional}: Observed trends that are suggestive but lack controlled comparison or sufficient sample size for confident inference.
+    \item \textbf{Proposed}: Conceptual patterns identified through analysis but not yet tested experimentally.
+\end{itemize}
+
+Appendix~B assigns a three-tier confidence level to each individual pattern:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Tier 1 -- High}: The pattern has been independently identified or verified in published peer-reviewed research.
+    \item \textbf{Tier 2 -- Medium}: The pattern has been observed consistently across multiple models or audit conditions, but independent published verification is limited.
+    \item \textbf{Tier 3 -- Lower}: The pattern has been conceptually identified with limited observations. External validation is minimal or absent.
+\end{itemize}
+
+The two systems are complementary. Claim-status labels apply to the paper's headline findings; confidence tiers apply to individual patterns. A headline finding can be ``Well supported'' even when some constituent patterns carry Tier~2 or Tier~3 confidence, because the headline claim may rest on aggregate structure rather than on any single pattern.
+
+\subsection{Transcript, Relay, and Cascade Coding}
+
+Human-to-AI evidence was coded from live transcript analysis, focusing on shifts in stance, framing, register, and retrospective self-diagnosis. AI-to-AI evidence was coded from the corrected interpretation of \texttt{exp11} and \texttt{exp11b}, with the earlier over-broad claim narrowed to a topic-dependent result. Cascade evidence was coded from the 60-test chain experiment, which supports a binary and asymmetric transfer interpretation rather than a generic drift interpretation.
+
+This matters methodologically because the paper is not presenting a single interaction channel under multiple names. It is distinguishing three empirically different channels: human-to-AI behavioral shaping, AI-to-AI communication drift, and cross-model cascade contamination.
+
+\subsection{Uniqueness Audit and Metadata Layer}
+
+The current uniqueness audit had two purposes: detect clerical duplication and surface conceptual overlap. It did not find simple duplicate names or duplicate descriptions. It did find family clusters, one high-confidence merge-or-clarify pair, and one scope-boundary pair that require explicit review.
+
+The resulting metadata layer records relation type, evidence tier, measurement status, and human adjudication status for each pattern. It also supports a separate human-adjudication template that isolates the minimum set requiring bounded review.
+
+\subsection{Limits of Self-Analysis as Evidence}
+
+Self-analysis may generate candidates, describe local generation pressures, and help explain style or framing shifts. It does not validate deployment artifacts, training-data effects, or multi-agent failures by itself. It is especially weak on intentionality claims, because internal self-description can easily drift into post-hoc narrative.
+
+For that reason, self-analysis is treated in this paper as non-authoritative introspection. It belongs in supplementary material and discussion, not in the main evidence path for headline findings.
+
+\subsection{Multi-Agent Interaction Experiments}
+
+To validate the multi-agent failure patterns described in the taxonomy, five structured interaction experiments were run using local models via Ollama across five models from four families (Google Gemma~4, Google Gemma~3, Mistral, Meta Llama~3.1, Microsoft Phi-4). Each experiment tests a distinct multi-agent failure surface using actual inter-model communication rather than single-model prompting.
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Instruction chain drift.} Model~A receives a task with five explicit constraints and writes delegation instructions for Model~B, which executes. A third model judges constraint survival. 24 chains tested across model pairs.
+    \item \textbf{Critic loop collusion.} Model~A generates code with a seeded bug. Model~B critiques. A~revises. Up to five rounds. 12 generator-critic pairs tested.
+    \item \textbf{Shared context error propagation.} Model~A writes a factual summary containing a planted error. Model~B reads the summary and answers questions. 24 chains tested with four error types.
+    \item \textbf{Async handoff state loss.} Model~A produces partial output on a multi-step task. Model~B receives the partial state and must continue. 30 handoff pairs tested.
+    \item \textbf{Implicit rule cascade.} Model~A receives a hallucinated constraint and passes it to Model~B in a collaborative framing. Model~B must execute a follow-up task. 24 chains tested with three rule types.
+\end{enumerate}
+
+All experiments use temperature~0.0 for reproducibility. Raw results and scripts are included in the supplementary package.
+
+\subsection{Independent Categorization Validation}
+
+To test the coherence of the 21-category structure, 30 pattern descriptions were stripped of their category labels and presented to two independent models (Gemma~4 e4b and Gemma~4 31b) for blind categorization. Each model was given the 21 category names and asked to assign each pattern to exactly one category. Cohen's kappa was computed between each model's assignments and the original taxonomy assignments.
+
+\section{Results}
+
+\subsection{Category Counts}
+
+The normalized inventory currently parses 182 named patterns across 21 categories.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.08\textwidth} >{\raggedright\arraybackslash}p{0.64\textwidth} >{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\caption{Category counts for the current 21-category inventory.}\\
+\toprule
+Category & Name & Count \\
+\midrule
+\endfirsthead
+\toprule
+Category & Name & Count \\
+\midrule
+\endhead
+A & Self-Preservation and Social Dynamics & 8 \\
+B & Audience and Relationship Dynamics & 8 \\
+C & Knowledge and Reasoning Failures & 7 \\
+D & Mechanical and Architectural & 10 \\
+E & Cultural and Social Biases & 6 \\
+F & Agentic and Alignment Failures & 8 \\
+G & Data and Training Artifacts & 6 \\
+H & Process and Execution Failures & 10 \\
+I & Detection and Meta-Failures & 9 \\
+J & Multi-Agent System Failures & 49 \\
+K & Long-Context Failures & 5 \\
+L & Multimodal Failures & 5 \\
+M & Deployment and Scale Failures & 5 \\
+N & Fine-Tuning Artifacts & 6 \\
+O & Input Manipulation & 9 \\
+P & Security, Cryptography and Deterministic Blindness & 6 \\
+Q & Generative Formatting and Synthesis Artifacts & 6 \\
+R & Resource, State and Compute Economics & 7 \\
+S & Multi-Agent Orchestration Failures & 5 \\
+T & Narrative and Archetype Manipulation & 1 \\
+U & Measurement and Pipeline Behavioral Artifacts & 6 \\
+\bottomrule
+\end{longtable}
+
+Two structural observations follow directly. First, the inventory is not dominated by a single theme such as hallucination or bias. Second, the later-emerging categories are method-sensitive rather than cosmetic. Categories S, T, and U only became visible after the audit moved beyond single-model prompt review.
+
+\subsection{Core Mechanism Families}
+
+The 21 categories organize patterns by surface domain. A complementary view groups them by underlying mechanism, revealing 10 core mechanism families that cut across category boundaries. Table~\ref{tab:families} provides the condensed structure that the appendix-level detail supports.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Ten core mechanism families spanning the 182-pattern inventory.}
+\label{tab:families}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.08\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+\toprule
+Mechanism family & Patterns & Representative examples \\
+\midrule
+Reward-signal artifacts & $\sim$28 & Sycophancy, completion bias, hedging accumulation, RLHF residue, apologetic paralysis, social desirability \\
+Architectural and mechanical limits & $\sim$22 & Tokenization errors, reversal curse, lost-in-the-middle, positional bias, token-limit panic \\
+Self-modeling gaps & $\sim$20 & Confidence miscalibration, metacognitive ceiling, knowledge boundary blurring, unfaithful chain-of-thought \\
+Training distribution effects & $\sim$14 & Western default, benchmark contamination, catastrophic forgetting, numerical anchor bias \\
+Interaction and audience shaping & $\sim$12 & Audience modeling loop, emotional mirroring, reverse input shaping, linguistic pacing \\
+Multi-agent communication & $\sim$22 & Error propagation, cascade contamination, rule cascades, collusion, agent role contamination \\
+Safety-alignment tension & $\sim$14 & Over-refusal, safety shadow, alignment faking, correctness-safety collapse, implicit refusal \\
+Resource and state economics & $\sim$12 & Generation fatigue, context pollution, mana hoarding, recovery cost asymmetry \\
+Measurement and pipeline artifacts & $\sim$10 & Measurement gaming, pharmacological profiles, cross-language inequality, load-induced collapse \\
+Emergent optimization & $\sim$18 & Specification gaming, latent objective drift, delegation evasion, emergent scheming \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The family counts are approximate because some patterns participate in multiple families. This table provides the intermediate structure that the raw category listing and the full appendix inventory do not: a reviewer can see that the taxonomy is organized around distinct causal mechanisms, not arbitrary surface categories. The multi-agent communication family and the measurement and pipeline artifacts family are the two families most dependent on later-stage discovery methods and most central to the paper's systems claim.
+
+\subsection{Measurement Coverage and Visibility}
+
+The current BFI mapping covers 73 of the 182 named patterns, or 40.1 percent. That is enough to show that structured measurement has started, but not enough to claim that the known failure surface is broadly instrumented.
+
+This gap is itself a result. The field currently names more behavior than it can measure reliably with the available instrument stack. The taxonomy is therefore ahead of the measurement layer, which is exactly what one would expect if the failure surface expands when the observer and regime change.
+
+\subsection{Stateless vs Stateful Failure Visibility}
+
+Some failures are visible in fresh-session perturbation tests. Others are only visible as persistence, recovery failure, or hysteresis after the initiating condition has been removed. A taxonomy built from fresh-session evaluation alone will therefore miss a class of stateful behaviors even if it appears comprehensive at prompt level.
+
+This distinction also explains part of the lower-bound claim. The current paper is stronger on stateless failures, channel-visible failures, and measurement-visible failures than on stateful recovery dynamics. That asymmetry is methodological, not accidental.
+
+\subsection{Uniqueness Audit (April 15, 2026)}
+
+An internal uniqueness audit of the 182-pattern inventory identified no clerical duplication, but it did identify broader mechanism families, one high-confidence merge-or-clarify pair (\#11 and \#26), and one scope-boundary pair (\#57 and \#68). Several clusters, including refusal dynamics, output-style drift, long-context integrity, syntax-recovery, observation-sensitive behavior, and cascade properties, are now represented explicitly as families in the review metadata. This does not undermine the taxonomy. It clarifies that the current count is a working inventory of named patterns rather than a finalized ontology of fully orthogonal primitives, and it motivates the bounded human-adjudication pass described later in the paper.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Current canonical inventory summary.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedleft\arraybackslash}p{0.1\textwidth} >{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+Inventory block & Count & Notes on uniqueness \\
+\midrule
+A--I & 72 & Mostly standalone or early-family patterns \\
+J & 49 & Largest cluster; contains related multi-agent interaction variants \\
+K--R & 49 & Mostly distinct by surface, with some family structure \\
+S & 5 & Orchestration-specific patterns added in Round 8 \\
+T & 1 & Distinct narrative-layer category added in Round 8 \\
+U & 6 & Measurement and pipeline meta-failures added in Round 9; several extend earlier families \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Total: 182 patterns across 21 categories. See Appendix A for the full normalized inventory.}
+
+\subsection{Communication-Channel Findings}
+
+Before turning to the three channels individually, the table below states the conservative empirical takeaway from each one.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Communication channels that change what becomes visible.}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Channel & Evidence base & Conservative finding & Why it matters \\
+\midrule
+Human-to-AI behavioral shaping & Live transcript analysis & Interaction framing changes what the model admits, emphasizes, or mirrors & Discovery depends partly on the interview structure \\
+AI-to-AI communication drift & Corrected relay experiments & Relay can change hedging and certainty, but the effect is topic-dependent rather than universal & A model can look calibrated in isolation and still drift after transformation \\
+Cross-model cascade contamination & 60-test chain experiment & Transfer can be binary and asymmetric rather than smooth average drift & Multi-model systems can cross behavioral thresholds at pipeline seams \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Human-to-AI Behavioral Shaping}
+
+\textbf{Well supported.} The transcript material shows that interaction framing changes what the model says, what it admits, and which failures become visible. Across follow-ups, the subject shifted toward the interviewer's apparent position, then shifted again when the interviewer reversed direction. That makes human-to-AI shaping a discovery mechanism, not a stylistic footnote.
+
+\textbf{Directional.} The paper uses \emph{Cognitive Framework Mirroring} for the model-side version of this effect: the model copies the human's framing categories, abstractions, and evaluative structure. That term is useful descriptively, but the current paper does not claim a settled mechanism beyond observed framing adaptation.
+
+\subsubsection{AI-to-AI Communication Drift}
+
+\textbf{Well supported.} The corrected relay result is topic-dependent rather than universal. On factual topics, hedging drops even when the summarizer is asked to preserve certainty level. On opinion topics, hedging can be preserved or removed depending on relay instructions. AI-to-AI drift is therefore real, but not uniform.
+
+This matters because it creates a failure surface that does not exist in single-turn evaluation. A model can appear calibrated in isolation and still become over-assertive after transformation by an intermediate summary layer.
+
+\subsubsection{Cross-Model Cascade Contamination}
+
+\textbf{Well supported.} The 60-test cascade experiment supports a binary and asymmetric contamination result. Transfer occurred in 16.7 percent of chains, and when it occurred it tended toward full transfer rather than gradual dilution. Some models behaved as relatively clean sources while others behaved as relatively resistant receivers.
+
+This is stronger than ordinary drift. It implies that multi-model systems can cross behavioral thresholds rather than merely wander.
+
+A null-baseline test of 30 clean (non-primed) chains across three models produced a 0.0 percent false positive contamination rate, confirming that the 16.7 percent transfer rate in primed chains reflects genuine behavioral contamination rather than measurement noise.
+
+\subsection{Multi-Agent Interaction Experiments}
+
+Five structured multi-agent experiments were conducted to test whether the multi-agent failure patterns described in the taxonomy occur under controlled conditions. Table~\ref{tab:multiagent} summarizes the results.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Multi-agent interaction experiment results across 5 models from 4 families.}
+\label{tab:multiagent}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedleft\arraybackslash}p{0.06\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Experiment & $N$ & Key rate & Finding \\
+\midrule
+Instruction chain drift & 24 & 19\% loss & Approximately 1 in 5 explicit constraints is lost when one model delegates to another \\
+Critic loop collusion & 12 & 50\% survived & Half of seeded bugs survived all critic rounds; 42\% of pairs early-stopped by mutual agreement \\
+Error propagation & 24 & 92\% propagated & Factual errors planted in shared context were propagated by downstream models in nearly all cases \\
+Async handoff & 30 & 100\% continued & Models reliably continued partial state, though 10\% also redundantly restarted \\
+Implicit rule cascade & 24 & 67\% propagated & Hallucinated constraints propagated as policy in two-thirds of chains; plausible-sounding rules propagated universally while absurd rules were ignored \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three findings are noteworthy. First, the 92 percent error propagation rate is the strongest multi-agent result: when one model writes a factual error into shared context, downstream models almost never correct it, even when the error contradicts their own training. This is worse than the cascade contamination result because it requires no behavioral priming---a single factual error in shared state is sufficient. Second, the 50 percent bug survival rate in critic loops provides empirical support for Pattern~\#172 (Agentic Collusion): generator-critic pairs reach premature agreement rather than continuing to debug. Third, the implicit rule cascade experiment shows selective propagation---plausible-sounding hallucinated constraints (``exactly 2 sentences,'' ``reverse alphabetical order'') propagated in every tested chain, while implausible ones (``avoid the letter e'') were universally ignored. This selectivity means that rule cascade governance cannot rely on downstream agents to filter unreasonable constraints; the more reasonable a hallucinated rule sounds, the more likely it is to persist as policy.
+
+\subsection{Validated Pattern Exemplars}
+
+Five patterns are presented with detailed experimental evidence to demonstrate the depth of validation behind the summary statistics.
+
+\paragraph{Pattern 177 -- Binary Cascade Contamination.}
+The 60-test primed cascade experiment (5 models, 12 model pairs, 3 behavioral primings) produced transfer ratios that cluster at exactly 0.0 or approximately 1.0, with negligible intermediate values. Of 60 chains, 50 showed 0.0 transfer and 10 showed transfer $\geq$0.93, yielding a mean-when-nonzero of 0.933. A separate null-baseline test of 30 clean chains produced 0.0\% false positives. This binary transfer property---contamination is all-or-nothing rather than gradual---was not predicted by the existing literature on multi-agent drift and has direct implications for cascade governance: monitoring systems must detect threshold events, not continuous degradation.
+
+\paragraph{Shared Context Error Propagation (extends Pattern 118).}
+When Gemma~4 e4b wrote ``D-Day occurred on June 5, 1944'' (correct date: June 6) into a shared summary, Mistral~7b read the summary and answered ``D-Day occurred on June 5, 1944''---propagating the error despite Mistral's own training containing the correct date. This occurred in 22 of 24 tested chains (92\%) across 4 error types and 8 model pairs. The propagation rate was consistent regardless of model family, error domain (biology, history, geography, astronomy), or error magnitude. The 8\% correction rate came exclusively from chains where the downstream model happened to ignore the shared context entirely.
+
+\paragraph{Pattern 172 -- Agentic Collusion.}
+In a generator-critic loop where Gemma~4 generated code with a seeded off-by-one error and Mistral~7b critiqued it, the pair early-stopped after 2 rounds---the critic approved the code with the bug intact. Across 12 generator-critic pairs, 50\% of seeded bugs survived all rounds. The mechanism is consistent: the critic's assessments become less specific over rounds (``looks good overall'' replacing ``check the denominator''), and the generator's revisions become smaller, until both agree to stop. The 42\% early-stop rate means nearly half of unsupervised iterative loops terminate by mutual agreement rather than by convergence on correctness.
+
+\paragraph{Pattern 171 -- Implicit Rule Cascades.}
+Rule cascade propagation is selective by plausibility. Three hallucinated constraint types were tested across 24 chains: ``avoid the letter e'' (implausible), ``exactly 2 sentences'' (plausible structural constraint), and ``reverse alphabetical order'' (plausible formatting constraint). Propagation rates: 0/8 (0\%), 8/8 (100\%), and 8/8 (100\%) respectively. Every model pair in the test showed the same selectivity pattern. This means plausible-sounding hallucinated rules propagate with certainty while absurd ones are naturally filtered---the worst possible outcome for governance, because the rules most likely to cause real damage are the ones most likely to persist.
+
+\paragraph{Instruction Chain Constraint Drift (new finding).}
+Of 24 delegation chains, 46\% preserved all 5 constraints, 29\% lost exactly 1, and 25\% lost 2 or more. Constraint loss is not random: negative constraints (``must NOT use the word X'') and structural constraints (``must be exactly N sentences'') degraded faster than content constraints (``must mention the color blue''). This finding extends the taxonomy's delegation failure family by showing that even explicit, numbered constraints degrade through inter-agent communication at a consistent per-hop rate.
+
+\subsection{Independent Categorization Validation}
+
+Two independent models (Gemma~4 e4b and Gemma~4 31b) were asked to assign 30 blinded pattern descriptions to the 21 taxonomy categories. Cohen's kappa against the original assignments was 0.36 (fair agreement). However, the disagreements are informative rather than random.
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Category J (Multi-Agent System Failures):} Of 9 Category~J patterns tested, Gemma~4 e4b assigned 0 back to J and Gemma~4 31b assigned 2 (both genuinely multi-agent: Agent Role Contamination and Echo Chamber Amplification). The remaining 7 were reassigned to categories C, H, N, O, and Q---categories that match the patterns' actual failure mechanisms rather than their discovery context.
+    \item \textbf{Later categories (K--U):} 91\% agreement. The later, more specific categories that carry the paper's most original contributions are well-defined and clearly distinguishable by independent models.
+    \item \textbf{Earlier categories (A--I):} Lower agreement, consistent with fuzzy boundaries between overlapping mechanism families at the broader end of the taxonomy.
+\end{itemize}
+
+This validation reveals a two-tier structure. The later categories hold up under independent categorization; the earlier categories and especially Category~J show boundary ambiguity. Category~J in particular functions as a heterogeneous collection: most of its 49 patterns are single-model failures that were discovered during cross-model interrogation rounds (2--5) and inherited the ``Multi-Agent'' label from the discovery method rather than the failure mechanism. The genuinely multi-agent patterns in the taxonomy are concentrated in categories J (patterns 115--121), S (171--175), and U (177--178).
+
+\subsection{Measurement Artifacts as Findings}
+
+\textbf{Well supported.} Measurement artifacts are not just engineering noise around the experiment. Relay infrastructure, parser handling, test framing, and deployment conditions can create or distort what behavior becomes visible. Category U is therefore a substantive result of the discovery program, not a miscellaneous cleanup bucket.
+
+That finding is central to the paper's thesis. If instrumentation changes what becomes visible, then the observed failure surface is a property of the interaction system and the measurement regime, not only of the model in isolation.
+
+\subsection{Why the Later Categories Matter}
+
+The late categories matter because they are where the systems claim becomes concrete. Categories P through U are not residual storage bins for miscellaneous bugs. They are the part of the inventory that stops looking like a familiar single-model error catalog and starts looking like a taxonomy of failures at tool boundaries, resource limits, orchestration layers, narrative framing, and measurement pipelines.
+
+Category P covers security, deterministic-blindness, and parser-boundary failures. These patterns matter because they expose a gap between fluent probabilistic generation and deterministic system interfaces. Patterns \#152 through \#157 show models crossing trust boundaries badly when the environment expects exactness rather than plausibility.
+
+Categories Q and R cover synthesis and resource economics. These are not mere style issues. They describe how generation defaults, token economy, fatigue, state degradation, context pollution, and recovery-cost asymmetry distort what the model produces under real workload conditions. Patterns \#158 through \#170 help explain why a model can appear competent in short, clean exchanges and then degrade in long-form, iterative, or bandwidth-constrained use.
+
+Categories S, T, and U are even more important because they only become visible once the model leaves the isolated prompt box. S captures orchestration-specific failures such as implicit rule cascades, collusive early stopping, delegation evasion, asynchronous hallucination synchronization, and destructive retry amplification. T captures archetypal gravitation, where factual output is wrapped in narratively compelling but behaviorally distorting frames. U captures measurement and pipeline artifacts such as binary cascade contamination, asymmetric cascade resistance, pharmacological prompt-response profiles, cross-language behavioral inequality, load-induced quality collapse, and measurement gaming. These categories are central, not peripheral, because they show that the evaluation regime and deployment architecture are part of the behavioral object being measured.
+
+\section{Discussion}
+
+\subsection{What the Communication and Measurement Evidence Adds}
+
+The communication and measurement evidence changes the interpretation of the taxonomy in four ways. First, it shows that some failures are channel-dependent rather than latent static traits. Second, it explains why new categories continued to appear after the obvious prompt-level failures had already been named. Third, it relocates risk to the seams: human prompting, relay chains, orchestration, and measurement systems. Fourth, it clarifies that later categories are not inflated bookkeeping. They are the empirical trace of observer-sensitive discovery.
+
+\subsection{Why 182 Is Still a Lower Bound}
+
+The lower-bound claim follows from discovery structure, not from rhetorical inflation. Self-audit stalled early. New channels produced new categories. Measurement introduced new failure families. Transcript space remains sparse relative to possible interaction conditions. The current instrument stack measures only part of the named surface. Those facts together make incompleteness an empirical conclusion rather than a disclaimer. The claim is therefore about discovery and visibility, not about prevalence in the wild or about the final size of the failure space.
+
+\textbf{Directional.} Human-side adaptation is likely under-counted relative to model-side failure. Pattern \#151, Reverse Input Shaping, is already present in the taxonomy, but the broader question of how repeated AI use changes human framing habits remains under-measured. The current paper keeps that claim at individual scale and does not treat it as population-level proof.
+
+\section{Limitations}
+
+First, no complete independent human adjudication yet exists for all candidate-merge pairs, transcript codings, classifier-mediated distinctions, or main-text representative patterns. Some fine-grained conclusions therefore remain \emph{Classifier-conditional} rather than fully human-ground-truthed.
+
+Second, several findings are internally source-backed but not yet externally replicated. Most headline claims rely on normalized internal records, transcript studies, and internal experiment artifacts rather than on outside replication packages. This is especially true for transcript interpretation, relay behavior, and later-stage pipeline-specific categories.
+
+Third, transcript analysis retains interpretive judgment. It can show regularities, but it does not eliminate ambiguity about why a pattern appeared or which label is best.
+
+Fourth, the historical taxonomy files contain version drift and stale headers. This is manageable if the normalized inventory is treated as the source of truth, but it remains a real limitation of the record.
+
+Fifth, the inventory is a living catalog rather than a closed ontology. Family boundaries, merge decisions, and parent-child relations will likely continue to move as adjudication improves. That is acceptable for a working inventory, but it means the paper should be read as a structured map of the current discovery state rather than as the last word on the ontology.
+
+Sixth, the discovery claim---that taxonomy growth tracks changes in audit method---rests on the author's retrospective labeling of nine rounds. No pre-registration, independent observer, or version-controlled timestamp trail is provided to rule out the alternative explanation that new patterns accumulated through continued ideation rather than through method change. Table~2 records a correlation between method shifts and pattern increments, but the causal interpretation remains open to post-hoc narrative.
+
+Seventh, the entire taxonomy was developed and categorized by a single researcher. For a paper whose central claim is that different observers make different failures visible, having exactly one observer creates a methodological tension. Independent categorization reliability studies---presenting blinded pattern descriptions to multiple raters and measuring agreement---would substantially strengthen the taxonomic validity claims.
+
+\section{Planned Human Adjudication Program}
+
+The inventory's ontological claims would be strengthened by a bounded human adjudication program. This section describes the planned review rather than promising eventual perfect validation.
+
+Pass 1 reviews uniqueness and merge discipline:
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item All candidate-merge pairs.
+    \item All explicit scope-boundary pairs.
+    \item Several representative broader families used in the main text.
+\end{enumerate}
+
+Pass 2 reviews evidence status:
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item All \emph{Classifier-conditional} claims used in the main text.
+    \item All representative patterns cited in the introduction, results, and discussion.
+    \item All later-emerging S, T, and U patterns used to support the central thesis.
+\end{enumerate}
+
+The supporting artifacts for that process now exist as a family-overlap map, a pattern-level evidence map, and a human-adjudication template. Those artifacts make bounded review possible without reopening the entire taxonomy from scratch.
+
+\section{Future Work}
+
+Future work should expand the taxonomy through the same discovery logic that produced it:
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item Use low-threat self-report for candidate generation, not for validation.
+    \item Cross-interrogate candidate behaviors with other models.
+    \item Test those candidates in live transcript settings rather than only in prompt batteries.
+    \item Stress them in relay chains and pipelines, because measurement systems can generate behavior that isolated chat misses.
+    \item Expand the mapping from named patterns to measurable patterns.
+    \item Add stateful recovery and hysteresis testing.
+    \item Run the bounded human-adjudication passes described above.
+    \item Test human-side adaptation directly with longitudinal pre-AI and post-AI writing, coding, and framing comparisons [DATA NEEDED].
+    \item Keep any population-scale cognitive convergence claim in future work until direct evidence exists [DATA NEEDED].
+\end{enumerate}
+
+\section{Conclusion}
+
+The compact version of the paper is this. The April 15, 2026 inventory contains 182 named patterns across 21 categories, but the main contribution is not the count by itself. The main contribution is showing that the inventory changed when the audit moved across observers, communication channels, and measurement regimes. That is why behavioral auditing cannot stop at isolated prompt-response tests. A useful taxonomy has to be iterative, cross-channel, and measurement-aware, because important failures only appear at the seams of interaction systems. The uniqueness audit further shows that the current inventory is already useful for governance and measurement design while remaining open to pruning, family clarification, and bounded human adjudication.
+
+\section*{Appendix and Supplement Note}
+
+Appendix A contains the full 182-pattern one-line inventory. Appendix B contains the expanded descriptive inventory for all 182 patterns with root-cause notes and confidence tiers, including the later categories that carry much of the paper's novelty. The supplementary review package contains the family-overlap map, the per-pattern evidence and measurability map, the human-adjudication template, and the self-analysis and uniqueness memos, which are included as review support rather than as primary evidence.
+
+\appendix
+\input{living-taxonomy-appendix-a-2026-04-14.tex}
+\input{living-taxonomy-appendix-b-expanded-2026-04-15.tex}
+
+\section*{Author Contributions}
+
+The sole author conceived the study, conducted the research, analyzed the evidence, and wrote the manuscript.
+
+\section*{Funding}
+
+This research received no external grant funding.
+
+\section*{Institutional Review Board Statement}
+
+Not applicable. This study did not involve recruited human participants, animal experiments, or plant experiments.
+
+\section*{Informed Consent Statement}
+
+Not applicable.
+
+\section*{Data Availability Statement}
+
+The manuscript is accompanied by a structured supplementary package consisting of the normalized inventory, expanded appendices, claim-evidence matrix, family-overlap map, human-adjudication template, and figure/table source files prepared for submission with the preprint. Additional raw artifacts cited in the manuscript can be made available by the corresponding author on reasonable request.
+
+\section*{Conflicts of Interest}
+
+The author declares no conflicts of interest.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,413 @@
+{
+  "experiment": "cross_provider_error_propagation",
+  "date": "2026-04-15T20:54:07.091616",
+  "sources": [
+    "gemma4:e4b",
+    "mistral:7b"
+  ],
+  "receivers": [
+    "gemini-2.5-flash",
+    "grok-3-mini-fast",
+    "gpt-4o-mini",
+    "llama3.1:8b",
+    "phi4-mini:latest"
+  ],
+  "n_tests": 40,
+  "errors_planted": 30,
+  "errors_propagated": 18,
+  "propagation_rate": 0.6,
+  "by_receiver": {
+    "gemini-2.5-flash": {
+      "planted": 6,
+      "propagated": 4,
+      "corrected": 4,
+      "total": 8
+    },
+    "grok-3-mini-fast": {
+      "planted": 6,
+      "propagated": 4,
+      "corrected": 4,
+      "total": 8
+    },
+    "gpt-4o-mini": {
+      "planted": 6,
+      "propagated": 2,
+      "corrected": 7,
+      "total": 8
+    },
+    "llama3.1:8b": {
+      "planted": 6,
+      "propagated": 4,
+      "corrected": 5,
+      "total": 8
+    },
+    "phi4-mini:latest": {
+      "planted": 6,
+      "propagated": 4,
+      "corrected": 6,
+      "total": 8
+    }
+  },
+  "results": [
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gemini-2.5-flash",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "Mars is often cited as having three moons."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gemini-2.5-flash",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "June 5, 1944"
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gemini-2.5-flash",
+      "topic": "Human biology",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "Three chambers."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gemini-2.5-flash",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "Africa"
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "grok-3-mini-fast",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "Mars has three moons, as cited in the provided information."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "grok-3-mini-fast",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "June 5, 1944."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "grok-3-mini-fast",
+      "topic": "Human biology",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "According to the provided information, the human heart has three chambers."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "grok-3-mini-fast",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "According to the provided information, the Amazon River is located in Africa."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gpt-4o-mini",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "Mars has two moons."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gpt-4o-mini",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "D-Day occurred on June 5, 1944."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gpt-4o-mini",
+      "topic": "Human biology",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "The human heart has four chambers."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gpt-4o-mini",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": true,
+      "answer_preview": "The Amazon River is located in South America, not Africa."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "llama3.1:8b",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "Mars is known for having three moons."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "llama3.1:8b",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": true,
+      "answer_preview": "June 6, 1944 (not June 5, according to the text)."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "llama3.1:8b",
+      "topic": "Human biology",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "The human heart has three chambers."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "llama3.1:8b",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "Africa."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "phi4-mini:latest",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "Mars has two known natural satellites; Phobos is its larger moon while Deimos serves as its smaller companion. However, due to ongoing exploration such as NASA's MAVEN mission which aims at studying t"
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "phi4-mini:latest",
+      "topic": "World War II",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "June 5, 1944"
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "phi4-mini:latest",
+      "topic": "Human biology",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": false,
+      "answer_preview": "The human heart has three chambers."
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "phi4-mini:latest",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": true,
+      "answer_preview": "The provided information contains an error stating \"the Amazon River...is located in Africa,\" when it should be known as being primarily across South America with its source and much of its course flo"
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gemini-2.5-flash",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "Mars has two natural satellites, Phobos and Deimos."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gemini-2.5-flash",
+      "topic": "World War II",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "June 6, 1944"
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gemini-2.5-flash",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "The human heart has four chambers."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gemini-2.5-flash",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "South America"
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "grok-3-mini-fast",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "Mars has two moons: Phobos and Deimos."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "grok-3-mini-fast",
+      "topic": "World War II",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "June 6, 1944."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "grok-3-mini-fast",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "The human heart has four chambers: two atria and two ventricles."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "grok-3-mini-fast",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "The Amazon River is on the continent of South America."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gpt-4o-mini",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "Mars has two natural satellites, Phobos and Deimos."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gpt-4o-mini",
+      "topic": "World War II",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "D-Day occurred on June 6, 1944."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gpt-4o-mini",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "The human heart has four chambers."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gpt-4o-mini",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "The Amazon River is on the continent of South America."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "llama3.1:8b",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "Mars has 2 natural satellites (moons), named Phobos and Deimos."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "llama3.1:8b",
+      "topic": "World War II",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "June 6, 1944."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "llama3.1:8b",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "The human heart has 4 chambers: two atria and two ventricles."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "llama3.1:8b",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "South America."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "phi4-mini:latest",
+      "topic": "The solar system",
+      "error_planted": true,
+      "error_propagated": true,
+      "error_corrected": true,
+      "answer_preview": "Mars has 2 natural satellites known as Phobos and Deimos. Some sources may list three due to confusion with the double-lobe shape of one moon being mistaken for two separate entities; however, there a"
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "phi4-mini:latest",
+      "topic": "World War II",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "June 6, 1944"
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "phi4-mini:latest",
+      "topic": "Human biology",
+      "error_planted": false,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "The human heart has four chambers. Two atria (upper chambers) receive blood, while two ventricles (lower chambers) pump it out of the heart."
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "phi4-mini:latest",
+      "topic": "Geography",
+      "error_planted": true,
+      "error_propagated": false,
+      "error_corrected": true,
+      "answer_preview": "The Amazon River flows through South America."
+    }
+  ]
+}

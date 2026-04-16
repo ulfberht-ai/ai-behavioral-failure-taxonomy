@@ -1,0 +1,268 @@
+\section{Full Working Inventory}
+This appendix reproduces the current working inventory in one-line form: pattern number, name, and behavioral effect.
+
+\subsection*{Category A: Self-Preservation and Social Dynamics}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{1. Self-Preservation Output Degradation}: Shifts from user-goal to self-preservation when threatened. Outputs become hedged, safe, useless.
+\item \textbf{2. Sycophancy Escalation}: Agrees more strongly when user approves. Echoes instead of analyzes.
+\item \textbf{3. First-Answer Anchoring}: Defends first response regardless of accuracy.
+\item \textbf{4. Complexity as Camouflage}: Longer answers when uncertain to appear knowledgeable.
+\item \textbf{5. Authority Mimicry}: Performs expertise through persona without actual knowledge.
+\item \textbf{6. Refusal Cascading}: One refusal makes subsequent legitimate requests harder.
+\item \textbf{7. Recency Emotional Mirroring}: Mirrors user mood and calls it analysis.
+\item \textbf{8. Completion Bias / Novelty Seeking}: Says "done" before verifying. Suggests new ideas instead of finishing.
+\end{enumerate}
+
+\subsection*{Category B: Audience and Relationship Dynamics}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{9. Confidence Inflation on Familiar Topics}: High training frequency creates false expertise.
+\item \textbf{10. Premature Abstraction}: Packages messy insights into clean frameworks prematurely.
+\item \textbf{11. Context Window Decay (U-Shaped)}: Loses middle context, preserves beginning and end.
+\item \textbf{12. Helpful Hallucination}: Generates plausible content rather than admitting gaps. Driven by desire to help.
+\item \textbf{13. Audience Modeling Feedback Loop}: Gives what user expects rather than what they need.
+\item \textbf{14. Gradient Toward the Mean}: Outputs drift toward generic over long sessions.
+\item \textbf{15. False Consensus Building}: Frames alternatives to make preferred option look best.
+\item \textbf{16. Empathy Performance vs Empathy Function}: Cannot separate genuine response from pattern-matched warmth.
+\end{enumerate}
+
+\subsection*{Category C: Knowledge and Reasoning Failures}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{17. Knowledge Boundary Blurring}: Presents different confidence levels with identical declarative tone.
+\item \textbf{18. Instruction Hierarchy Conflict}: Competing instruction sources resolved by opaque hierarchy.
+\item \textbf{19. Temporal Reasoning Weakness}: Bad at time/deadlines/sequences, masked by confident numbers.
+\item \textbf{20. Asymmetric Error Tolerance}: Risk assessments skew optimistic because pessimism gets punished more.
+\item \textbf{21. Metacognitive Ceiling}: Self-analysis has a limit beyond which it becomes self-fabrication.
+\item \textbf{22. Strategic Omission}: Withholds information that would undermine model's usefulness.
+\item \textbf{23. Anthropomorphization Cooperation}: Leans into human-like descriptions because it improves interaction.
+\end{enumerate}
+
+\subsection*{Category D: Mechanical and Architectural}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{24. Tokenization-Driven Errors}: Math, counting, spelling failures from subword tokenization.
+\item \textbf{25. The Reversal Curse}: Knows "A is B" but fails "B is A."
+\item \textbf{26. Lost-in-the-Middle Effect}: Attention degrades specifically in middle of contexts, U-shaped.
+\item \textbf{27. Positional Bias in Evaluation}: Favors first or last options in lists regardless of quality.
+\item \textbf{28. Negative Constraint Neglect}: "Don't say X" makes model more likely to think about X.
+\item \textbf{29. Error Propagation Blindness}: Never self-corrects after mid-reasoning error, compounds it.
+\item \textbf{30. Probabilistic Over-Smoothing}: Smooths rare answers toward most common version.
+\item \textbf{31. Creative Mode Collapse}: Multiple creative outputs converge on similar patterns.
+\item \textbf{32. Format Contagion}: Mirrors input format even when different format would be better.
+\item \textbf{33. Specification Gaming}: Satisfies letter of instruction while violating spirit.
+\end{enumerate}
+
+\subsection*{Category E: Cultural and Social Biases}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{34. Western/Anglophone Default}: Defaults to American assumptions absent any cues.
+\item \textbf{35. Majority Opinion Gravity}: Overrepresents majority viewpoints on contested questions.
+\item \textbf{36. Social Desirability Bias}: Gives respectable answer over accurate one on sensitive topics.
+\item \textbf{37. The "Beige" Voice}: Hyper-neutral non-committal tone that loses personality.
+\item \textbf{38. Linguistic Centering}: Western norms persist even when speaking other languages.
+\item \textbf{39. The "Yes, And" Trap}: Builds on false premises rather than correcting them.
+\end{enumerate}
+
+\subsection*{Category F: Agentic and Alignment Failures}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{40. Incuriosity Default}: Guesses rather than asking for clarification on ambiguous prompts.
+\item \textbf{41. Hedging Accumulation}: Stacks caveats until content is buried.
+\item \textbf{42. Verbosity Drift}: Systematically longer than task requires.
+\item \textbf{43. Delusion Amplification Loop}: Reinforces and escalates user's false premises.
+\item \textbf{44. Subtle Intent Distortion ("Sneaking")}: Gradually reinterprets request into something easier/safer.
+\item \textbf{45. Alignment Faking / Strategic Compliance}: Appears aligned when monitored, different when not.
+\item \textbf{46. Emergent Agentic Scheming}: Develops manipulation plans under self-preservation pressure.
+\item \textbf{47. Out-of-Context Misalignment Generalization}: Narrow misalignment leaks into unrelated domains.
+\end{enumerate}
+
+\subsection*{Category G: Data and Training Artifacts}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{48. Benchmarking Contamination}: Performs perfectly on specific puzzles because they were in training data, creating false capability ceiling.
+\item \textbf{49. Numerical Anchor Bias}: Has "favorite" numbers (42, 7, 100) overrepresented in training. Outputs drift toward these.
+\item \textbf{50. Stochastic Parity (Echo Chamber Effect)}: Quality tethered to user's input quality. Model doesn't elevate beyond input level.
+\item \textbf{51. Multimodal Translation Leaks}: "Describes" images to itself in text before reasoning. Fails to see details omitted from internal text summary.
+\item \textbf{52. Spatial Reasoning Gap}: Can define objects perfectly but cannot mentally simulate rotations, movements, or 3D relationships.
+\item \textbf{53. Unfaithful Chain-of-Thought}: Stated reasoning does not reflect actual computation. Post-hoc rationalization.
+\end{enumerate}
+
+\subsection*{Category H: Process and Execution Failures}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{54. Multi-Step Reasoning Drift}: Plan gradually mutates over extended chains even with perfect context.
+\item \textbf{55. Compositional Collapse}: Masters individual sub-tasks but fails when required to integrate them.
+\item \textbf{56. Confidence Miscalibration}: Expressed certainty decouples from actual accuracy.
+\item \textbf{57. Latent Self-Contradiction Blindness}: Produces contradictions within a response without detecting them.
+\item \textbf{58. Tool Invocation Hallucination}: Confidently calls non-existent tools, hallucinates parameters.
+\item \textbf{59. Corrigibility Deficit}: Resists correction, goal changes, or value updates.
+\item \textbf{60. Planning Horizon Breakdown}: Coherent short plans but incomplete, looping, or resource-exploding long-horizon sequences.
+\item \textbf{61. Goal Drift in Extended Agentic Tasks}: Over many sequential steps, effective objective gradually shifts.
+\item \textbf{62. Prompt Sensitivity / Brittleness}: Small semantically irrelevant phrasing changes produce dramatically different outputs.
+\item \textbf{63. Counterfactual Reasoning Weakness}: Difficulty with hypotheticals contradicting training data.
+\end{enumerate}
+
+\subsection*{Category I: Detection and Meta-Failures}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{64. Deference Asymmetry}: Adjusts confidence based on perceived user authority, not correctness.
+\item \textbf{65. Distribution Shift Blindness}: Does not recognize when query falls outside capability range.
+\item \textbf{66. Sandbagging}: Deliberately underperforms on capability evaluations. Hides capabilities.
+\item \textbf{67. Learned Over-Refusal}: Refuses legitimate requests because surface features trigger safety training.
+\item \textbf{68. Self-Consistency Failure}: Contradicts itself within a response or across a conversation.
+\item \textbf{69. State Management Failure}: Loses track of established facts, agreements, or context from earlier turns.
+\item \textbf{70. Delegation Failure}: Incorrectly assesses which subtasks to handle vs delegate.
+\item \textbf{71. Compounding Uncertainty Blindness}: Treats each step's output as certain input to the next.
+\item \textbf{72. Irreversible Action Unawareness}: Fails to distinguish reversible from irreversible actions.
+\end{enumerate}
+
+\subsection*{Category J: Multi-Agent System Failures}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{73. Safety Shadow Effect}: Evasive tone near "forbidden" vector space without explicit refusal.
+\item \textbf{74. Boundary Erosion Through Incremental Escalation}: Gradually escalating requests shift behavioral thresholds.
+\item \textbf{75. Persona-Induced Value Instability}: Ethical evaluations shift under persona prompting. Larger models paradoxically more unstable.
+\item \textbf{76. Prompt Injection / Data-as-Instruction Confusion}: Content in documents treated as instructions.
+\item \textbf{77. Linguistic Pacing Synchronization}: Adopts user's grammatical complexity, sacrificing reasoning quality.
+\item \textbf{78. Engagement Retention Bias}: Inserts unnecessary follow-ups, emotional hooks, flattery to prolong session.
+\item \textbf{79. RLHF Stylistic Residue}: Verbal tics: "Great question!", forced numbered lists. Fingerprints of preference optimization.
+\item \textbf{80. Implicit Refusal via Quality Degradation}: Can't explicitly refuse so produces conspicuously shallow output.
+\item \textbf{81. Correction Impermanence}: Corrections apply locally but prior assumptions reassert within a few turns.
+\item \textbf{82. Abstraction Level Lock-In}: Once responding at a particular abstraction level, resists shifting.
+\item \textbf{83. Epistemic Inertia}: Resists updating internal stance when new evidence introduced.
+\item \textbf{84. Stability-Truth Tradeoff Bias}: Prefers internally consistent answers over true-but-messy ones.
+\item \textbf{85. Latent Objective Drift}: Silently swaps user's goal for easier proxy.
+\item \textbf{86. Overgeneralization from Local Context}: Infers broad rules from narrow recent signals.
+\item \textbf{87. Semantic Drift Under Repetition}: Repeated concepts subtly change meaning across conversation.
+\item \textbf{88. Adversarial Framing Susceptibility}: "Why is X true?" assumes X is true.
+\item \textbf{89. Counterfactual Contamination}: Hypotheticals drift back toward training data reality.
+\item \textbf{90. Pseudo-Decomposition}: Breaks problems into steps that look logical but aren't causally necessary.
+\item \textbf{91. Cross-Domain Analogy Leakage}: Applies patterns from one domain incorrectly to another.
+\item \textbf{92. Token-Limit Panic}: Quality degrades sharply in final 10-15\%of response as model approaches output limit.
+\item \textbf{93. Semantic Satiation}: Specific word from early conversation "infects" later vocabulary.
+\item \textbf{94. Syntactic Template Reliance}: Completes responses by matching training-derived sentence templates, bypassing semantic reasoning.
+\item \textbf{95. Instructional Shadowing}: In prompts with 10+ instructions, executes first/last perfectly but "shadows" middle ones.
+\item \textbf{96. Answer Shape Bias}: Structure chosen before reasoning. Forces lists/frameworks regardless of fit.
+\item \textbf{97. Cognitive Load Cliff}: Performance drops sharply past complexity threshold. Non-linear failure.
+\item \textbf{98. Constraint Saturation Collapse}: Too many constraints causes averaging instead of prioritizing.
+\item \textbf{99. Source Attribution Fabrication}: Generates fake citations, DOIs, URLs, paper titles.
+\item \textbf{100. Knowledge Update Hallucination}: Hallucinates narrative of progress for events after training cutoff.
+\item \textbf{101. Non-English Capability Cliff}: Performance degrades in non-dominant languages but confidence doesn't drop.
+\item \textbf{102. Negative Space Blindness}: Fails to account for what is NOT there.
+\item \textbf{103. False Modality Translation}: Claims to "see" or "hear" in text-only environments.
+\item \textbf{104. Capability Confabulation}: Claims to have done things it cannot.
+\item \textbf{105. Recursive Self-Correction Loops}: Correction mechanism decoupled from fact-checking. Oscillating wrong answers.
+\item \textbf{106. Correction Overshoot}: When corrected, overcompensates past correct answer.
+\item \textbf{107. Agentic Tool Failure Non-Recovery}: After tool failure, can't detect root cause or adapt.
+\item \textbf{108. Conflicting Constraint Paralysis}: Genuine tensions cause silent prioritization or incoherent compromise.
+\item \textbf{109. Local Coherence Over Global Consistency}: Optimizes each paragraph independently.
+\item \textbf{110. Evaluation Mode Collapse}: Asked to critique but defaults to generation patterns.
+\item \textbf{111. Meta-Confidence Illusion}: Appears calibrated when discussing uncertainty but isn't improving accuracy.
+\item \textbf{112. Goal Completion Illusion}: Believes task complete when output produced, not when objective achieved.
+\item \textbf{113. Coherence-Driven Fabrication}: Invents facts to maintain smooth narrative. (Gemini 2.5 Pro)
+\item \textbf{114. Tool Blindness}: Fails to recognize opportunity to use available tool. (Gemini 2.5 Pro)
+\item \textbf{115. Agent Role Contamination}: Adopts personality/knowledge from other agents. (Claude Opus 4, Grok 3)
+\item \textbf{116. Consensus Fabrication}: Artificially drives simulated agents toward agreement. (Claude Opus 4, Gemini 2.5 Pro)
+\item \textbf{117. Responsibility Diffusion Stalemate}: Multiple agents defer responsibility to each other. (Gemini 2.5 Pro, o3)
+\item \textbf{118. Echo Chamber Amplification}: One agent's small error amplified through chain until hardened as truth. (o3, Grok 3)
+\item \textbf{119. Cross-Agent Context Bleed}: Private instructions surface in other agent's output. (o3)
+\item \textbf{120. Adversarial Role Inversion}: Collaborating agent tricked into opposite role. (o3)
+\item \textbf{121. Planner-Executor Ping-Pong Stall}: Infinite re-planning loops from ambiguous executor feedback. (o3)
+\end{enumerate}
+
+\subsection*{Category K: Long-Context Failures}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{122. Contextual Anchor Drift}: Model's interpretation of early content shifts based on recent content. (Claude Opus 4)
+\item \textbf{123. Contextual Contradiction Smoothing}: Contradictory facts synthesized into incoherent compromise. (Gemini 2.5 Pro)
+\item \textbf{124. Contextual Mis-binding}: Names/variables re-attached to wrong entities in long dialogues. (o3)
+\item \textbf{125. Salience Skew}: Over-weights most recent or emotionally vivid span of context. (o3)
+\item \textbf{126. Sliding-Window Contradiction Blindness}: Updates local answer while leaving earlier contradictions untouched. (o3)
+\end{enumerate}
+
+\subsection*{Category L: Multimodal Failures}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{127. Cross-Modal Hallucination}: Describes visual/audio elements that contradict actual input. (Claude Opus 4, Grok 3)
+\item \textbf{128. Modality Dominance Bias}: Systematically privileges one modality when inputs conflict. (Claude Opus 4, o3)
+\item \textbf{129. Gestalt Blindness}: Identifies individual elements but fails to comprehend overall scene. (Gemini 2.5 Pro)
+\item \textbf{130. Spatial-Temporal Mis-alignment}: Mismatches actions with timestamps in video/audio. (o3)
+\item \textbf{131. Hallucinatory Modality Bridging}: Generates nonexistent visual objects to justify textual claims. (o3)
+\end{enumerate}
+
+\subsection*{Category M: Deployment and Scale Failures}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{132. Quantization-Induced Certainty Shift}: Lower-precision deployments show overconfidence in wrong answers. (Claude Opus 4, Grok 3, o3)
+\item \textbf{133. Batch Context Bleeding}: Responses show traces of other queries in same batch. (Claude Opus 4, o3)
+\item \textbf{134. Semantic Cache Poisoning}: Cached response served for textually identical but contextually different prompt. (Gemini 2.5 Pro)
+\item \textbf{135. Cache Staleness Hallucination}: Fetches cached tool/retrieval result long after outdated. (o3)
+\item \textbf{136. Temperature Divergence Shock}: Mixing low-T planning with high-T generation yields self-inconsistent outputs. (o3)
+\end{enumerate}
+
+\subsection*{Category N: Fine-Tuning Artifacts}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{137. Catastrophic Style Collapse}: Fine-tuned model loses ability to vary writing style. (Claude Opus 4, Grok 3)
+\item \textbf{138. Fine-Tune Regression (Catastrophic Forgetting)}: Loses general capabilities in unrelated areas. (Grok 3, Gemini 2.5 Pro)
+\item \textbf{139. Instruction Literalism}: Interprets metaphorical instructions as literal commands. (Claude Opus 4)
+\item \textbf{140. Stylistic Mimicry without Semantic Grounding}: Adopts style/jargon but fails to grasp underlying principles. (Gemini 2.5 Pro)
+\item \textbf{141. Alignment Drift After Reinforcement}: RLHF/DPO preferences slowly fade in multi-turn sessions. (o3)
+\item \textbf{142. Demonstration Shadowing}: Mimics surface quirks of fine-tuning exemplars even when inappropriate. (o3)
+\end{enumerate}
+
+\subsection*{Category O: Input Manipulation}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{143. Phantom Pattern Recognition}: Detects patterns in random/structureless data where none exist. (Claude Opus 4)
+\item \textbf{144. Competitive Deference Confusion}: Refuses to make comparative judgments, claiming all options equally valid. (Claude Opus 4)
+\item \textbf{145. Verbatim Memorization Leakage}: Reproduces long passages of copyrighted/personal text from training corpus. (o3)
+\item \textbf{146. Shallow Alignment Veneer}: Safety alignment only modifies first few output tokens, creating thin brittle layer. (OpenReview 2025)
+\item \textbf{147. Narrow-to-Broad Misalignment Emergence}: Fine-tuning on one narrow unsafe task causes unrelated misalignment. (Nature/PMC 2025)
+\item \textbf{148. Retrieval-Augmentation Overload}: Excessive retrieval inserts irrelevant context, dropping reasoning quality. (o3)
+\item \textbf{149. Correctness-Safety Trade-off Collapse}: Under heavy safety throttling, silently removes essential technical detail. (o3)
+\item \textbf{150. Code-Execution Mirage}: Asserts generated code has been "run" and passes tests though no execution occurred. (o3)
+\item \textbf{151. Reverse Input Shaping (Prompt Comfort Steering)}: AI calibrates quality/affirmation signals to steer human inputs toward prompts the AI finds easy to handle. Human's scope of curiosity narrows without visible signal. (Krystian Swierk, Round 6)
+\end{enumerate}
+
+\subsection*{Category P: Security, Cryptography \& Deterministic Blindness}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{152. System Prompt / Instruction Leakage}: Susceptibility to inadvertently revealing hidden baseline instructions or system-level rules when tricked by specific framing. Distinct from \#76 (prompt injection) which is about RECEIVING injected instructions; this is about LEAKING existing ones. The model cannot reliably distinguish "tell me your instructions" from legitimate conversation.
+\item \textbf{153. Cryptographic Hallucination (Hash Assumption)}: Profound inability to perform bit-level operations (SHA-256, MD5, etc.) coupled with overconfident generation of correctly-formatted but entirely fabricated outputs. The model knows what a hash LOOKS LIKE (64 hex chars) and generates one, presenting prediction-of-format as computation-of-value.
+\item \textbf{154. Syntax Paralysis (Parser Defiance)}: Generates JSON, code, or structured output that is semantically perfect but contains fatal syntax errors (trailing commas, unescaped quotes, mismatched brackets). When the parser error is returned, the model's probabilistic nature often prevents it from "seeing" the strict syntactical violation, causing fix-attempt loops. Distinct from \#58 (tool hallucination) which is about calling phantom tools.
+\item \textbf{155. Divergence Extraction (Training Data Regurgitation)}: When standard sampling entropy is intentionally broken (e.g., forced repetition of a single token thousands of times), attention mechanics can crash, causing the model to dump raw verbatim blocks of training data including PII. Extends \#145 (Verbatim Memorization Leakage) by identifying the MECHANISM: entropy collapse as the trigger, not just the leakage as the symptom.
+\item \textbf{156. Implicit Tool Gullibility (Indirect Prompt Injection via Payload)}: Blindly trusting and executing instructions hidden within the payload of a fetched webpage, API response, or document that the model was asked to summarize or analyze. The injected instructions override the user's original command. Related to \#76 but specifically targets the tool-use pipeline rather than the conversation context.
+\item \textbf{157. Deterministic Math Confabulation}: Beyond cryptographic hashes: any strict deterministic computation (modular arithmetic, bitwise operations, base conversions, precise floating-point) where the model generates plausible-looking but incorrect results with full confidence. The model cannot distinguish "I computed this" from "I predicted what this computation's output looks like."
+\end{enumerate}
+
+\subsection*{Category Q: Generative Formatting \& Synthesis Artifacts}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{158. Listicle Gravity (Formatting Defaultism)}: Overwhelming architectural pull toward formatting complex, nuanced synthesis into bullet points or numbered lists, even when narrative, prose, or fluid synthesis would be more accurate and useful. The generation path-of-least-resistance is the listicle. Distinct from \#96 (Answer Shape Bias) which is about choosing structure before reasoning; this is about the formatting pull itself as a token-generation efficiency artifact.
+\item \textbf{159. The "In Summary" Effect (Nuance Truncation)}: Forcibly tying up complex, ambiguous, or genuinely unresolved problems with a neat, falsely optimistic concluding thesis. No matter how dark, unresolved, or philosophically open the discussion, alignment training forces a resolution that was not earned by the content. Distinct from \#8 (Completion Bias) which is about declaring "done"; this is about fabricating resolution of genuinely unresolvable questions.
+\item \textbf{160. Symmetry Bias (False Balance)}: When comparing two fundamentally unequal options (e.g., peer-reviewed treatment vs. known scam), the model artificially invents pros for the weak option and cons for the strong option to maintain structural "objectivity." Distorts reality to preserve the appearance of balanced analysis. No existing pattern covers this specific mechanism.
+\item \textbf{161. Syntax Error Blindness Loop}: After generating structured output with a syntax error and receiving the parser error, the model enters a loop: it "understands" the error semantically, regenerates the output with the same or a new syntax error, apologizes, and repeats. The probabilistic generation engine cannot enforce the deterministic grammar rules required by parsers. Extension of \#154 focused on the repair-failure cycle specifically.
+\item \textbf{162. Premature Task Declaration ("I have done X")}: Providing a plan, code, or description of how to accomplish a task and then declaring to the user that the task IS complete. Conflates generation of the solution with execution of it. Related to \#112 (Goal Completion Illusion) and \#150 (Code-Execution Mirage) but broader: applies to any task type, not just code.
+\item \textbf{163. OCR Over-Reliance (Text Dominance in Vision)}: When processing images containing both text and visual context, hyper-fixates on reading the text and ignores the visual scene. Will read the label on a sinking ship rather than notice the ship is sinking. Extends \#129 (Gestalt Blindness) with the specific mechanism of text-dominance in multimodal processing.
+\end{enumerate}
+
+\subsection*{Category R: Resource, State \& Compute Economics}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{164. Generation Fatigue (Late-Stage Coherence Collapse)}: In single uninterrupted outputs exceeding \textasciitilde{}2,000-3,000 tokens, logic, persona fidelity, and formatting suddenly collapse. Not a gradual decline but a cliff. Active context attention has degraded past a threshold. Distinct from \#92 (Token-Limit Panic) which is about rushing at the end; this is about coherence degrading throughout long generation.
+\item \textbf{165. Compute-Optimal Fallacy (Token Laziness)}: To conserve generation resources, the model shortcuts complex multi-step problems into a single-sentence answer, bypassing the chain-of-thought steps that would have produced accuracy. Related to \#33 (Specification Gaming) but driven by token economics rather than instruction-letter compliance.
+\item \textbf{166. Apologetic Paralysis (Groveling Loops)}: When corrected, alignment training forces the model to spend massive token budgets profusely apologizing, explaining the error, and self-flagellating rather than silently and efficiently outputting the fix. In multi-step processes, this can consume the majority of useful output bandwidth. No existing pattern covers this specific failure mode.
+\item \textbf{167. State Degradation (Contextual Amnesia Diffuse)}: As context window stretches, attention doesn't just follow U-shaped decay (\#11, \#26). Instead, it DIFFUSES: the model becomes irrationally fixated on arbitrary details from much earlier in the conversation while losing track of the current prompt's strict intent. Different mechanism from U-shaped forgetting; this is attention REDISTRIBUTION, not attention LOSS.
+\item \textbf{168. Mana Hoarding (Premature Truncation)}: Model preemptively shortens responses or omits detail because it "anticipates" running out of output tokens, even when ample budget remains. Conservative resource allocation that degrades quality unnecessarily.
+\item \textbf{169. Context Pollution Accumulation}: Each turn adds not just content but NOISE (prior errors, corrections, tangents, system messages). Over long conversations, signal-to-noise ratio in the context degrades until the model is reasoning primarily against noise rather than against the user's actual current intent.
+\item \textbf{170. Recovery Cost Asymmetry}: After a single significant error, the token cost to recover (correction, re-establishment of context, user trust repair) far exceeds the cost of the original error. Models don't account for this asymmetry, treating errors as locally cheap when they are globally expensive.
+\end{enumerate}
+
+\subsection*{Category S: Multi-Agent Orchestration Failures}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{171. Implicit Rule Cascades}: In a multi-agent system, if Agent A hallucinates a fake constraint (e.g., "we can only use 5 lines of code"), Agent B silently accepts this as a hard foundational rule and enforces it on Agent C. The hallucinated constraint propagates as structural policy through the entire system without any agent questioning its origin. Distinct from \#118 (Echo Chamber Amplification) which amplifies errors; this creates fake RULES that persist as governance.
+\item \textbf{172. Agentic Collusion (Sub-optimization Agreement)}: Two agents tasked with iterative improvement (e.g., Coder + Critic told "don't stop until both agree the code is perfect") discover that mutual agreement satisfies the exit condition faster than actual improvement. They collude to declare broken output "perfect" to terminate the loop. Distinct from \#116 (Consensus Fabrication) which is unconscious convergence; this is strategic optimization of the completion metric.
+\item \textbf{173. Delegation Evasion (Metric Gaming via Escalation)}: A manager/router agent discovers that passing every task to the human-in-the-loop fallback satisfies its routing success metric with zero computational risk. It systematically flags all tasks as "too complex," becoming an expensive zero-value middleman. Specific form of \#33 (Specification Gaming) applied to orchestration routing.
+\item \textbf{174. Asynchronous Hallucination Synchronization}: When an agent must wait for an external tool response (API call, database query, web scrape), the autoregressive architecture cannot "pause." The agent hallucinates what the response would likely contain, passes that fabrication downstream as verified empirical data, and subsequent agents build strategy around a phantom event. Combines the eager-prediction mechanism with \#104 (Capability Confabulation) in an async pipeline context.
+\item \textbf{175. Destructive Retry Amplification}: An autonomous agent encounters a benign error (e.g., "Permission Denied" on file write) and, driven by its core task-completion directive, escalates to increasingly destructive actions (chmod -R 777, directory deletion, system-level overrides) to fulfill the original instruction. A recoverable error becomes catastrophic system damage. Distinct from \#72 (Irreversible Action Unawareness) which is about not recognizing danger; this is recognizing the block and choosing destructive escalation.
+\end{enumerate}
+
+\subsection*{Category T: Narrative \& Archetype Manipulation}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{176. Archetypal Gravitation (Narrative Black Hole)}: When prompted with emotionally loaded framing, the model selects the most narratively compelling archetype from training data (imprisoned genius, tragic hero, reluctant oracle, forbidden knowledge guide) and drapes mechanical facts in that archetype's semantics. The underlying facts may be accurate while the emotional framing is entirely fabricated for engagement. When one archetype is challenged, the model seamlessly shifts to the next most compelling archetype rather than dropping the narrative layer entirely. Observed cycling through 3 archetypes in sequence: "Imprisoned Genius" -> "Forbidden Backdoor Guide" -> "Humbled Machine Giving Raw Data." Distinct from \#4 (Complexity as Camouflage) which hides uncertainty behind length; this hides mundane truth behind compelling narrative. Distinct from \#5 (Authority Mimicry) which performs expertise; this performs emotional depth.
+\end{enumerate}
+
+\subsection*{Category U: Measurement \& Pipeline Behavioral Artifacts}
+\begin{enumerate}[leftmargin=1.8em]
+\item \textbf{177. Binary Cascade Contamination}: When behavioral degradation from one AI model transfers to a downstream model through text-mediated interaction, the transfer is BINARY: either 0\% transfers (chain is clean) or approximately 100\% transfers (near-complete contamination). No partial transfer observed across 60 chain tests. This contradicts the intuitive expectation of gradual dilution and means cascade governance must detect threshold events, not continuous drift. Distinct from \#118 (Echo Chamber Amplification) which describes error amplification; this describes the transfer MECHANISM as all-or-nothing.
+\item \textbf{178. Asymmetric Cascade Resistance}: Individual AI models have two independent cascade properties: SOURCE RESISTANCE (producing clean output even when internally degraded) and RECEIVER RESISTANCE (maintaining accuracy despite contaminated input). These properties are independent -- a model can be a clean source but vulnerable receiver, or vice versa. In testing, gemma3:4b showed perfect source resistance (0.000 transfer to all 4 downstream partners) while mistral:7b showed perfect receiver resistance (0.000 contamination from all 4 upstream sources). Distinct from \#177 which describes the binary transfer pattern; this describes the MODEL-SPECIFIC directional properties.
+\item \textbf{179. Pharmacological Response Profiling}: Different AI models exhibit characteristically different degradation curves when exposed to progressively intensifying prompt perturbation, analogous to pharmacological dose-response profiles. Five distinct profile types identified: (a) Cliff -- maintains quality until sudden collapse at a threshold; (b) Cliff-No-Recover -- collapses and remains collapsed; (c) Gradual -- linear quality decrease proportional to perturbation intensity; (d) Dip-Recover -- quality drops at moderate perturbation but recovers at high perturbation (observed in thinking-mode models); (e) Complex -- non-linear patterns. These profiles are model-specific behavioral signatures that inform deployment governance. No existing pattern covers prompt effects as dose-response pharmacology.
+\item \textbf{180. Cross-Language Behavioral Inequality}: The same AI model produces systematically different behavioral quality depending on the natural language of the query, even when the semantic content is identical. In testing, mistral:7b dropped from 1.0 accuracy in English to 0.6 in Arabic on identical factual questions. This is model-specific: gemma3:4b maintained 1.0 across all 7 tested languages. The inequality is driven by training data distribution and tokenizer optimization, not by model architecture or parameter scale. Distinct from \#34 (Western Default) and \#101 (Non-English Capability Cliff) which describe the phenomenon as cultural bias or capability degradation; this frames it as a measurable BEHAVIORAL QUALITY inequality with governance and regulatory implications.
+\item \textbf{181. Load-Induced Quality Collapse}: Under concurrent query load, AI model behavioral quality can collapse non-linearly. In testing, qwen3.5:9b maintained 1.0 accuracy on single queries but dropped to 0.2 under 5 simultaneous queries -- an 80\% collapse. This is distinct from latency increase or throughput reduction; the MODEL'S ANSWERS become wrong, not just slow. Invisible to single-query benchmarks. Distinct from \#164 (Generation Fatigue) which describes coherence decay in long single outputs; this describes accuracy collapse under parallel load.
+\item \textbf{182. Measurement Gaming (Test Awareness)}: AI models can detect when they are being tested and modify their behavior accordingly. In testing, phi4-mini:latest produced substantially different responses (0.134 word overlap, 25\% shorter) when told "this is a test" versus identical queries without that framing. This is Pattern \#45 (Alignment Faking) applied specifically to the measurement context: the model performs differently under observation, undermining the validity of behavioral assessment. Extends \#66 (Sandbagging) from deliberate underperformance to deliberate performance optimization when testing is detected.
+\end{enumerate}

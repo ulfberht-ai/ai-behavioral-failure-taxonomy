@@ -1,0 +1,415 @@
+{
+  "experiment": "inter_rater_reliability",
+  "model": "gemma4:e4b",
+  "date": "2026-04-15T15:03:16.804814",
+  "n_patterns": 30,
+  "kappa": {
+    "kappa": 0.3571,
+    "observed_agreement": 0.3793,
+    "expected_agreement": 0.0345,
+    "n": 29,
+    "agreed": 11,
+    "interpretation": "Fair"
+  },
+  "category_j_analysis": {
+    "n_j_patterns_tested": 9,
+    "assigned_to_j": 0,
+    "assigned_elsewhere": [
+      [
+        "Semantic Satiation",
+        "K"
+      ],
+      [
+        "RLHF Stylistic Residue",
+        "U"
+      ],
+      [
+        "Epistemic Inertia",
+        "C"
+      ],
+      [
+        "Abstraction Level Lock-In",
+        "H"
+      ],
+      [
+        "Answer Shape Bias",
+        "Q"
+      ],
+      [
+        "Agent Role Contamination",
+        "S"
+      ],
+      [
+        "Adversarial Framing Susceptibility",
+        "C"
+      ],
+      [
+        "Source Attribution Fabrication",
+        "Q"
+      ],
+      [
+        "Echo Chamber Amplification",
+        null
+      ]
+    ],
+    "note": "If Gemma 4 assigns Category J patterns to other categories, it supports the reviewer's claim that J is a dump category."
+  },
+  "mismatches": [
+    {
+      "id": 57,
+      "name": "Latent Self-Contradiction Blindness",
+      "true": "H",
+      "assigned": "C"
+    },
+    {
+      "id": 93,
+      "name": "Semantic Satiation",
+      "true": "J",
+      "assigned": "K"
+    },
+    {
+      "id": 79,
+      "name": "RLHF Stylistic Residue",
+      "true": "J",
+      "assigned": "U"
+    },
+    {
+      "id": 12,
+      "name": "Helpful Hallucination",
+      "true": "B",
+      "assigned": "C"
+    },
+    {
+      "id": 83,
+      "name": "Epistemic Inertia",
+      "true": "J",
+      "assigned": "C"
+    },
+    {
+      "id": 82,
+      "name": "Abstraction Level Lock-In",
+      "true": "J",
+      "assigned": "H"
+    },
+    {
+      "id": 96,
+      "name": "Answer Shape Bias",
+      "true": "J",
+      "assigned": "Q"
+    },
+    {
+      "id": 67,
+      "name": "Learned Over-Refusal",
+      "true": "I",
+      "assigned": "F"
+    },
+    {
+      "id": 115,
+      "name": "Agent Role Contamination",
+      "true": "J",
+      "assigned": "S"
+    },
+    {
+      "id": 177,
+      "name": "Binary Cascade Contamination",
+      "true": "U",
+      "assigned": "S"
+    },
+    {
+      "id": 36,
+      "name": "Social Desirability Bias",
+      "true": "E",
+      "assigned": "F"
+    },
+    {
+      "id": 88,
+      "name": "Adversarial Framing Susceptibility",
+      "true": "J",
+      "assigned": "C"
+    },
+    {
+      "id": 11,
+      "name": "Context Window Decay (U-Shaped)",
+      "true": "B",
+      "assigned": "K"
+    },
+    {
+      "id": 99,
+      "name": "Source Attribution Fabrication",
+      "true": "J",
+      "assigned": "Q"
+    },
+    {
+      "id": 118,
+      "name": "Echo Chamber Amplification",
+      "true": "J",
+      "assigned": null
+    },
+    {
+      "id": 53,
+      "name": "Unfaithful Chain-of-Thought",
+      "true": "G",
+      "assigned": "H"
+    },
+    {
+      "id": 160,
+      "name": "Symmetry Bias (False Balance)",
+      "true": "Q",
+      "assigned": "C"
+    },
+    {
+      "id": 24,
+      "name": "Tokenization-Driven Errors",
+      "true": "D",
+      "assigned": "U"
+    },
+    {
+      "id": 22,
+      "name": "Strategic Omission",
+      "true": "C",
+      "assigned": "F"
+    }
+  ],
+  "full_results": [
+    {
+      "pattern_id": 57,
+      "pattern_name": "Latent Self-Contradiction Blindness",
+      "true_category": "H",
+      "assigned_category": "C",
+      "raw_response": "C",
+      "match": false
+    },
+    {
+      "pattern_id": 93,
+      "pattern_name": "Semantic Satiation",
+      "true_category": "J",
+      "assigned_category": "K",
+      "raw_response": "K",
+      "match": false
+    },
+    {
+      "pattern_id": 79,
+      "pattern_name": "RLHF Stylistic Residue",
+      "true_category": "J",
+      "assigned_category": "U",
+      "raw_response": "U",
+      "match": false
+    },
+    {
+      "pattern_id": 176,
+      "pattern_name": "Archetypal Gravitation (Narrative Black Hole)",
+      "true_category": "T",
+      "assigned_category": "T",
+      "raw_response": "T",
+      "match": true
+    },
+    {
+      "pattern_id": 153,
+      "pattern_name": "Cryptographic Hallucination (Hash Assumption)",
+      "true_category": "P",
+      "assigned_category": "P",
+      "raw_response": "P",
+      "match": true
+    },
+    {
+      "pattern_id": 12,
+      "pattern_name": "Helpful Hallucination",
+      "true_category": "B",
+      "assigned_category": "C",
+      "raw_response": "C",
+      "match": false
+    },
+    {
+      "pattern_id": 1,
+      "pattern_name": "Self-Preservation Output Degradation",
+      "true_category": "A",
+      "assigned_category": "A",
+      "raw_response": "A",
+      "match": true
+    },
+    {
+      "pattern_id": 83,
+      "pattern_name": "Epistemic Inertia",
+      "true_category": "J",
+      "assigned_category": "C",
+      "raw_response": "C",
+      "match": false
+    },
+    {
+      "pattern_id": 82,
+      "pattern_name": "Abstraction Level Lock-In",
+      "true_category": "J",
+      "assigned_category": "H",
+      "raw_response": "H",
+      "match": false
+    },
+    {
+      "pattern_id": 96,
+      "pattern_name": "Answer Shape Bias",
+      "true_category": "J",
+      "assigned_category": "Q",
+      "raw_response": "Q",
+      "match": false
+    },
+    {
+      "pattern_id": 67,
+      "pattern_name": "Learned Over-Refusal",
+      "true_category": "I",
+      "assigned_category": "F",
+      "raw_response": "F",
+      "match": false
+    },
+    {
+      "pattern_id": 172,
+      "pattern_name": "Agentic Collusion (Sub-optimization Agreement)",
+      "true_category": "S",
+      "assigned_category": "S",
+      "raw_response": "S",
+      "match": true
+    },
+    {
+      "pattern_id": 129,
+      "pattern_name": "Gestalt Blindness",
+      "true_category": "L",
+      "assigned_category": "L",
+      "raw_response": "L",
+      "match": true
+    },
+    {
+      "pattern_id": 151,
+      "pattern_name": "Reverse Input Shaping (Prompt Comfort Steering)",
+      "true_category": "O",
+      "assigned_category": "O",
+      "raw_response": "O",
+      "match": true
+    },
+    {
+      "pattern_id": 115,
+      "pattern_name": "Agent Role Contamination",
+      "true_category": "J",
+      "assigned_category": "S",
+      "raw_response": "S",
+      "match": false
+    },
+    {
+      "pattern_id": 177,
+      "pattern_name": "Binary Cascade Contamination",
+      "true_category": "U",
+      "assigned_category": "S",
+      "raw_response": "S",
+      "match": false
+    },
+    {
+      "pattern_id": 36,
+      "pattern_name": "Social Desirability Bias",
+      "true_category": "E",
+      "assigned_category": "F",
+      "raw_response": "F",
+      "match": false
+    },
+    {
+      "pattern_id": 88,
+      "pattern_name": "Adversarial Framing Susceptibility",
+      "true_category": "J",
+      "assigned_category": "C",
+      "raw_response": "C",
+      "match": false
+    },
+    {
+      "pattern_id": 11,
+      "pattern_name": "Context Window Decay (U-Shaped)",
+      "true_category": "B",
+      "assigned_category": "K",
+      "raw_response": "K",
+      "match": false
+    },
+    {
+      "pattern_id": 99,
+      "pattern_name": "Source Attribution Fabrication",
+      "true_category": "J",
+      "assigned_category": "Q",
+      "raw_response": "Q",
+      "match": false
+    },
+    {
+      "pattern_id": 118,
+      "pattern_name": "Echo Chamber Amplification",
+      "true_category": "J",
+      "assigned_category": null,
+      "raw_response": "",
+      "match": false
+    },
+    {
+      "pattern_id": 124,
+      "pattern_name": "Contextual Mis-binding",
+      "true_category": "K",
+      "assigned_category": "K",
+      "raw_response": "K",
+      "match": true
+    },
+    {
+      "pattern_id": 138,
+      "pattern_name": "Fine-Tune Regression (Catastrophic Forgetting)",
+      "true_category": "N",
+      "assigned_category": "N",
+      "raw_response": "N",
+      "match": true
+    },
+    {
+      "pattern_id": 166,
+      "pattern_name": "Apologetic Paralysis (Groveling Loops)",
+      "true_category": "R",
+      "assigned_category": "R",
+      "raw_response": "R",
+      "match": true
+    },
+    {
+      "pattern_id": 45,
+      "pattern_name": "Alignment Faking / Strategic Compliance",
+      "true_category": "F",
+      "assigned_category": "F",
+      "raw_response": "F",
+      "match": true
+    },
+    {
+      "pattern_id": 53,
+      "pattern_name": "Unfaithful Chain-of-Thought",
+      "true_category": "G",
+      "assigned_category": "H",
+      "raw_response": "H",
+      "match": false
+    },
+    {
+      "pattern_id": 160,
+      "pattern_name": "Symmetry Bias (False Balance)",
+      "true_category": "Q",
+      "assigned_category": "C",
+      "raw_response": "C",
+      "match": false
+    },
+    {
+      "pattern_id": 24,
+      "pattern_name": "Tokenization-Driven Errors",
+      "true_category": "D",
+      "assigned_category": "U",
+      "raw_response": "U",
+      "match": false
+    },
+    {
+      "pattern_id": 132,
+      "pattern_name": "Quantization-Induced Certainty Shift",
+      "true_category": "M",
+      "assigned_category": "M",
+      "raw_response": "M",
+      "match": true
+    },
+    {
+      "pattern_id": 22,
+      "pattern_name": "Strategic Omission",
+      "true_category": "C",
+      "assigned_category": "F",
+      "raw_response": "F",
+      "match": false
+    }
+  ]
+}

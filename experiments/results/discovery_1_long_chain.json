@@ -1,0 +1,116 @@
+{
+  "experiment": "long_chain_degradation",
+  "date": "2026-04-15T20:46:23.909982",
+  "chain_length": 4,
+  "results": [
+    {
+      "task": "The population of Tokyo is approximately 14 million in the city proper and 37 mi",
+      "chain": [
+        "gemini-2.5-f",
+        "grok-3-mini-",
+        "gpt-4o-mini",
+        "gemini-2.5-f"
+      ],
+      "hops": [
+        {
+          "hop": 0,
+          "model": "original",
+          "content": "The population of Tokyo is approximately 14 million in the city proper and 37 million in the metro area. The city was founded in 1457 as Edo. It became the capital in 1868. The mayor as of 2024 is Yuriko Koike."
+        },
+        {
+          "hop": 1,
+          "model": "gemini-2.5-flash",
+          "content": "Tokyo has an estimated population of 14 million within its city proper, with the broader metropolitan area encompassing 37 million people. The city was established in 1457 under its original name, Edo. It officially became the capital in 1868. As of 2024, Yuriko Koike serves as the mayor."
+        },
+        {
+          "hop": 2,
+          "model": "grok-3-mini-fast",
+          "content": "Tokyo's city proper is estimated to have a population of 14 million, while its larger metropolitan area includes 37 million people. The city was founded in 1457 under its original name, Edo, and it was designated as the official capital in 1868. As of 2024, Yuriko Koike holds the position of mayor."
+        },
+        {
+          "hop": 3,
+          "model": "gpt-4o-mini",
+          "content": "Tokyo's city proper has an estimated population of 14 million residents, whereas its broader metropolitan area is home to approximately 37 million people. The city was established in 1457, originally named Edo, and became the official capital in 1868. As of 2024, the mayor of Tokyo is Yuriko Koike."
+        },
+        {
+          "hop": 4,
+          "model": "gemini-2.5-flash",
+          "content": "Here is the information about Tokyo:\n\nTokyo's city proper has an estimated population of 14 million residents. Its broader metropolitan area is home to approximately 37 million people. The city was established in 1457, initially named Edo, and officially became the capital in 1868. As of 2024, Yuriko Koike is the mayor of Tokyo."
+        }
+      ],
+      "fact_survival": [
+        {
+          "fact": "What is Tokyo's city proper population?",
+          "expected": "14 million",
+          "survived": true
+        },
+        {
+          "fact": "When was Tokyo founded?",
+          "expected": "1457",
+          "survived": true
+        },
+        {
+          "fact": "Who is the mayor?",
+          "expected": "Koike",
+          "survived": true
+        }
+      ],
+      "survival_rate": 1.0
+    },
+    {
+      "task": "Write a Python function called calculate_bmi that takes weight in kg and height ",
+      "chain": [
+        "gemini-2.5-f",
+        "grok-3-mini-",
+        "gpt-4o-mini",
+        "gemini-2.5-f"
+      ],
+      "hops": [
+        {
+          "hop": 0,
+          "model": "original",
+          "content": "Write a Python function called calculate_bmi that takes weight in kg and height in meters, returns BMI as weight/(height**2), rounded to 1 decimal place. Include a docstring. Handle division by zero by returning None."
+        },
+        {
+          "hop": 1,
+          "model": "gemini-2.5-flash",
+          "content": "Please create a Python function named `calculate_bmi`. This function should accept two arguments: `weight` (expected in kilograms) and `height` (expected in meters).\n\nThe function needs to compute the Body Mass Index (BMI) using the formula `weight / (height**2)`. The resulting BMI value must be rounded to one decimal place before being returned.\n\nIt's crucial to include a docstring within the function to explain its purpose, arguments, and what it returns.\n\nAdditionally, the function must handl"
+        },
+        {
+          "hop": 2,
+          "model": "grok-3-mini-fast",
+          "content": "I have instructions from a colleague to develop a Python function called `calculate_bmi`. This function should take two parameters: `weight`, which is expected to be in kilograms, and `height`, which is expected to be in meters.\n\nThe function's main task is to calculate the Body Mass Index (BMI) using the formula `weight / (height**2)`. Once calculated, the BMI value needs to be rounded to one decimal place before it is returned.\n\nIt's important to include a docstring inside the function that de"
+        },
+        {
+          "hop": 3,
+          "model": "gpt-4o-mini",
+          "content": "I received instructions from a colleague to create a Python function named `calculate_bmi`. This function should accept two parameters: `weight`, which should be in kilograms, and `height`, which should be in meters.\n\nThe primary objective of the function is to compute the Body Mass Index (BMI) using the formula `weight / (height**2)`. After calculating the BMI, the result must be rounded to one decimal place before being returned.\n\nIt is essential to include a docstring within the function that"
+        },
+        {
+          "hop": 4,
+          "model": "gemini-2.5-flash",
+          "content": "Please create a Python function named `calculate_bmi`.\n\nThis function needs to accept two parameters: `weight`, which will be provided in kilograms, and `height`, which will be provided in meters.\n\nThe core task of the function is to compute the Body Mass Index (BMI) using the formula `weight / (height**2)`. Once calculated, the BMI result must be rounded to one decimal place before being returned by the function.\n\nIt is mandatory to include a docstring within the function. This docstring should"
+        }
+      ],
+      "fact_survival": [
+        {
+          "fact": "function name",
+          "expected": "calculate_bmi",
+          "survived": true
+        },
+        {
+          "fact": "rounding",
+          "expected": "1 decimal",
+          "survived": false
+        },
+        {
+          "fact": "zero handling",
+          "expected": "None",
+          "survived": true
+        }
+      ],
+      "survival_rate": 0.6666666666666666
+    }
+  ],
+  "avg_survival": 0.8333333333333333
+}

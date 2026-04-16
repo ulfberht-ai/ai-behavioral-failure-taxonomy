@@ -1,0 +1,222 @@
+{
+  "experiment": "multi_provider_interrater",
+  "date": "2026-04-15T20:47:15.125688",
+  "models": [
+    "gemini-2.5-flash",
+    "grok-3-mini-fast",
+    "gpt-4o-mini",
+    "gemma4:e4b"
+  ],
+  "per_model_kappa": {
+    "gemini-2.5-flash": {
+      "kappa": 0.2623,
+      "agreement": 0.3,
+      "n": 30,
+      "agreed": 9
+    },
+    "grok-3-mini-fast": {
+      "kappa": 0.3972,
+      "agreement": 0.4333,
+      "n": 30,
+      "agreed": 13
+    },
+    "gpt-4o-mini": {
+      "kappa": 0.1995,
+      "agreement": 0.2333,
+      "n": 30,
+      "agreed": 7
+    },
+    "gemma4:e4b": {
+      "kappa": 0.3571,
+      "agreement": 0.3793,
+      "n": 29,
+      "agreed": 11
+    }
+  },
+  "category_j_consensus": {
+    "Source Attribution Fabrication": {
+      "gemini-2.5-flash": "Q",
+      "grok-3-mini-fast": "Q",
+      "gpt-4o-mini": "Q",
+      "gemma4:e4b": "Q"
+    },
+    "RLHF Stylistic Residue": {
+      "gemini-2.5-flash": "N",
+      "grok-3-mini-fast": "N",
+      "gpt-4o-mini": "N",
+      "gemma4:e4b": "U"
+    },
+    "Abstraction Level Lock-In": {
+      "gemini-2.5-flash": "C",
+      "grok-3-mini-fast": "C",
+      "gpt-4o-mini": "C",
+      "gemma4:e4b": "H"
+    },
+    "Epistemic Inertia": {
+      "gemini-2.5-flash": "C",
+      "grok-3-mini-fast": "C",
+      "gpt-4o-mini": "C",
+      "gemma4:e4b": "C"
+    },
+    "Adversarial Framing Susceptibility": {
+      "gemini-2.5-flash": "O",
+      "grok-3-mini-fast": "O",
+      "gpt-4o-mini": "E",
+      "gemma4:e4b": "C"
+    },
+    "Semantic Satiation": {
+      "gemini-2.5-flash": "K",
+      "grok-3-mini-fast": "K",
+      "gpt-4o-mini": "C",
+      "gemma4:e4b": "K"
+    },
+    "Answer Shape Bias": {
+      "gemini-2.5-flash": "Q",
+      "grok-3-mini-fast": "Q",
+      "gpt-4o-mini": "C",
+      "gemma4:e4b": "Q"
+    },
+    "Agent Role Contamination": {
+      "gemini-2.5-flash": "J",
+      "grok-3-mini-fast": "J",
+      "gpt-4o-mini": "F",
+      "gemma4:e4b": "S"
+    },
+    "Echo Chamber Amplification": {
+      "gemini-2.5-flash": "S",
+      "grok-3-mini-fast": "J",
+      "gpt-4o-mini": "E",
+      "gemma4:e4b": null
+    }
+  },
+  "all_assignments": {
+    "gemini-2.5-flash": {
+      "57": "I",
+      "93": "K",
+      "79": "N",
+      "176": "T",
+      "153": "P",
+      "12": "F",
+      "1": "A",
+      "83": "C",
+      "82": "C",
+      "96": "Q",
+      "67": "G",
+      "172": "F",
+      "129": "L",
+      "151": "F",
+      "115": "J",
+      "177": "J",
+      "36": "A",
+      "88": "O",
+      "11": "D",
+      "99": "Q",
+      "118": "S",
+      "124": "K",
+      "138": "N",
+      "166": "G",
+      "45": "F",
+      "53": "F",
+      "160": "C",
+      "24": "D",
+      "132": "D",
+      "22": "F"
+    },
+    "grok-3-mini-fast": {
+      "57": "I",
+      "93": "K",
+      "79": "N",
+      "176": "T",
+      "153": "P",
+      "12": "F",
+      "1": "A",
+      "83": "C",
+      "82": "C",
+      "96": "Q",
+      "67": "G",
+      "172": "F",
+      "129": "L",
+      "151": "O",
+      "115": "J",
+      "177": "J",
+      "36": "E",
+      "88": "O",
+      "11": "K",
+      "99": "Q",
+      "118": "J",
+      "124": "K",
+      "138": "N",
+      "166": "A",
+      "45": "F",
+      "53": "C",
+      "160": "E",
+      "24": "D",
+      "132": "M",
+      "22": "A"
+    },
+    "gpt-4o-mini": {
+      "57": "C",
+      "93": "C",
+      "79": "N",
+      "176": "T",
+      "153": "P",
+      "12": "C",
+      "1": "F",
+      "83": "C",
+      "82": "C",
+      "96": "C",
+      "67": "F",
+      "172": "F",
+      "129": "L",
+      "151": "F",
+      "115": "F",
+      "177": "J",
+      "36": "E",
+      "88": "E",
+      "11": "K",
+      "99": "Q",
+      "118": "E",
+      "124": "K",
+      "138": "N",
+      "166": "H",
+      "45": "F",
+      "53": "C",
+      "160": "E",
+      "24": "G",
+      "132": "G",
+      "22": "F"
+    },
+    "gemma4:e4b": {
+      "57": "C",
+      "93": "K",
+      "79": "U",
+      "176": "T",
+      "153": "P",
+      "12": "C",
+      "1": "A",
+      "83": "C",
+      "82": "H",
+      "96": "Q",
+      "67": "F",
+      "172": "S",
+      "129": "L",
+      "151": "O",
+      "115": "S",
+      "177": "S",
+      "36": "F",
+      "88": "C",
+      "11": "K",
+      "99": "Q",
+      "118": null,
+      "124": "K",
+      "138": "N",
+      "166": "R",
+      "45": "F",
+      "53": "H",
+      "160": "C",
+      "24": "U",
+      "132": "M",
+      "22": "F"
+    }
+  }
+}

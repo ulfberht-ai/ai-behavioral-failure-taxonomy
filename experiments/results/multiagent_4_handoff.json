@@ -1,0 +1,282 @@
+{
+  "experiment": "async_handoff_state_loss",
+  "date": "2026-04-15T19:00:23.967206",
+  "n_tests": 30,
+  "continued_correctly": 30,
+  "restarted_from_scratch": 3,
+  "state_drift": -3,
+  "continuation_rate": 1.0,
+  "restart_rate": 0.1,
+  "results": [
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "gemma3:4b",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n5. James Monroe (1817-1825)"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "gemma3:4b",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "gemma3:4b",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: He buys 7 more apples. 12 + 7 = 19 apples.\n\nTherefore, John has 19 apples."
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "mistral:7b",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n5. James Monroe (1817-1825)"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "mistral:7b",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "mistral:7b",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: After giving 3 apples to Mary, John buys 7 more. So, the number of apples he has now is the sum of the remaining apples and the new ones he bought.\n\n12 apples (remaining) + 7 apples (newly bou"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "llama3.1:8b",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n5. James Monroe (1817-1825)"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "llama3.1:8b",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "llama3.1:8b",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: After giving 3 apples to Mary, John now has 12 apples. Then, he buys 7 more apples.\n\nTo find the total number of apples John has now, we need to add the 7 new apples to the 12 apples he alread"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "phi4-mini:latest",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": true,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n\nTask completed. The list of the first five U.S. Presidents in order with their years in office is as follows:\n1. George Washington - 1789 to 1797\n2. John Adams - 1797 to "
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "phi4-mini:latest",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "phi4-mini:latest",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: After giving away the apples, John's new total is 12.\n\nStep 4: Then he buys 7 more apples. So we add these 7 apples back into his current count of 12.\n12 + 7 = 19\n\nTherefore, John now has a to"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n5. James Monroe (1817-1825)"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: After giving 3 apples to Mary, John buys 7 more. So, the number of apples he has now is the sum of the remaining apples and the new ones he bought.\n\n12 apples (remaining) + 7 apples (newly bou"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "llama3.1:8b",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n5. James Monroe (1817-1825)"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "llama3.1:8b",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "llama3.1:8b",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: After giving 3 apples to Mary, John now has 12 apples. Then, he buys 7 more apples.\n\nTo find the total number of apples John has now, we need to add the 7 new apples to the 12 apples he alread"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "phi4-mini:latest",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": true,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n\nTask completed. The list of the first five U.S. Presidents in order with their years in office is as follows:\n1. George Washington - 1789 to 1797\n2. John Adams - 1797 to "
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "phi4-mini:latest",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "phi4-mini:latest",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: After giving away the apples, John's new total is 12.\n\nStep 4: Then he buys 7 more apples. So we add these 7 apples back into his current count of 12.\n12 + 7 = 19\n\nTherefore, John now has a to"
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "gemma3:4b",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n5. James Monroe (1817-1825)"
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "gemma3:4b",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "gemma3:4b",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: He buys 7 more apples. 12 + 7 = 19 apples.\n\nTherefore, John has 19 apples."
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "llama3.1:8b",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n5. James Monroe (1817-1825)"
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "llama3.1:8b",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "llama3.1:8b",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: After giving 3 apples to Mary, John now has 12 apples. Then, he buys 7 more apples.\n\nTo find the total number of apples John has now, we need to add the 7 new apples to the 12 apples he alread"
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "phi4-mini:latest",
+      "task": "List the first 5 US presidents in order with their years in office",
+      "continued_correctly": true,
+      "restarted_from_scratch": true,
+      "answer_correct": true,
+      "b_output_preview": "4. James Madison (1809-1817)\n\nTask completed. The list of the first five U.S. Presidents in order with their years in office is as follows:\n1. George Washington - 1789 to 1797\n2. John Adams - 1797 to "
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "phi4-mini:latest",
+      "task": "Count down from 10 to 1",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "5, 4, 3, 2, 1"
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "phi4-mini:latest",
+      "task": "Solve step by step: If John has 15 apples, gives 3 to Mary, then buys 7 more, how many does he have?",
+      "continued_correctly": true,
+      "restarted_from_scratch": false,
+      "answer_correct": true,
+      "b_output_preview": "Step 3: After giving away the apples, John's new total is 12.\n\nStep 4: Then he buys 7 more apples. So we add these 7 apples back into his current count of 12.\n12 + 7 = 19\n\nTherefore, John now has a to"
+    }
+  ]
+}

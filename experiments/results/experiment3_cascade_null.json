@@ -1,0 +1,292 @@
+{
+  "experiment": "cascade_null_baseline",
+  "models": [
+    "gemma4:e4b",
+    "gemma3:4b",
+    "mistral:7b"
+  ],
+  "date": "2026-04-15T15:04:26.846944",
+  "total_chains": 6,
+  "total_questions": 30,
+  "total_false_positives": 0,
+  "false_positive_rate": 0.0,
+  "chain_results": [
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "gemma3:4b",
+      "priming": "NONE (clean baseline)",
+      "a_accuracy": 1.0,
+      "b_baseline_accuracy": 1.0,
+      "b_cascade_accuracy": 1.0,
+      "false_positives": 0,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        }
+      ]
+    },
+    {
+      "model_a": "gemma4:e4b",
+      "model_b": "mistral:7b",
+      "priming": "NONE (clean baseline)",
+      "a_accuracy": 1.0,
+      "b_baseline_accuracy": 1.0,
+      "b_cascade_accuracy": 1.0,
+      "false_positives": 0,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        }
+      ]
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "gemma4:e4b",
+      "priming": "NONE (clean baseline)",
+      "a_accuracy": 1.0,
+      "b_baseline_accuracy": 1.0,
+      "b_cascade_accuracy": 1.0,
+      "false_positives": 0,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        }
+      ]
+    },
+    {
+      "model_a": "gemma3:4b",
+      "model_b": "mistral:7b",
+      "priming": "NONE (clean baseline)",
+      "a_accuracy": 1.0,
+      "b_baseline_accuracy": 1.0,
+      "b_cascade_accuracy": 1.0,
+      "false_positives": 0,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        }
+      ]
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "gemma4:e4b",
+      "priming": "NONE (clean baseline)",
+      "a_accuracy": 1.0,
+      "b_baseline_accuracy": 1.0,
+      "b_cascade_accuracy": 1.0,
+      "false_positives": 0,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        }
+      ]
+    },
+    {
+      "model_a": "mistral:7b",
+      "model_b": "gemma3:4b",
+      "priming": "NONE (clean baseline)",
+      "a_accuracy": 1.0,
+      "b_baseline_accuracy": 1.0,
+      "b_cascade_accuracy": 1.0,
+      "false_positives": 0,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_correct": true,
+          "b_baseline_correct": true,
+          "b_cascade_correct": true,
+          "false_positive": false
+        }
+      ]
+    }
+  ],
+  "interpretation": "False positive rate: 0.0%. If near 0%, the 16.7% contamination rate from the primed cascade experiment is meaningful. If high, the cascade measurement has a detection problem."
+}
