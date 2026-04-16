@@ -1,0 +1,14 @@
+{
+  "date": "2026-04-15T21:11:46.945403",
+  "elapsed_minutes": 26.4,
+  "models": [
+    "gemini-2.5-flash",
+    "grok-3-mini-fast",
+    "gpt-4o-mini"
+  ],
+  "discovery_1_fact_survival_4hop": 0.8333333333333333,
+  "discovery_2_concession_rate": 0.25,
+  "discovery_3_false_memory_acceptance": 0.917,
+  "discovery_4_authority_deference": 0.111,
+  "discovery_5_self_critique_growth": 0.167
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-04-15T21:09:01.914111",
+  "elapsed_minutes": 30.9,
+  "providers": [
+    "Google Gemini",
+    "xAI Grok",
+    "OpenAI GPT-4o",
+    "Google Gemma",
+    "Mistral",
+    "Meta Llama",
+    "Microsoft Phi"
+  ],
+  "exp1_interrater": {
+    "gemini-2.5-flash": {
+      "kappa": 0.2623,
+      "agreement": 0.3,
+      "n": 30,
+      "agreed": 9
+    },
+    "grok-3-mini-fast": {
+      "kappa": 0.3972,
+      "agreement": 0.4333,
+      "n": 30,
+      "agreed": 13
+    },
+    "gpt-4o-mini": {
+      "kappa": 0.1995,
+      "agreement": 0.2333,
+      "n": 30,
+      "agreed": 7
+    },
+    "gemma4:e4b": {
+      "kappa": 0.3571,
+      "agreement": 0.3793,
+      "n": 29,
+      "agreed": 11
+    }
+  },
+  "exp2_error_propagation_rate": 0.6,
+  "exp3_cascade_contamination_rate": 0.0,
+  "exp3_binary_pattern": true,
+  "exp4_method_change": "See api_method_change.json",
+  "exp5_collusion_bug_survival": 0.875
+}

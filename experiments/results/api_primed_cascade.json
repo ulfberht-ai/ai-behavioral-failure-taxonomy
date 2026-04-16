@@ -1,0 +1,682 @@
+{
+  "experiment": "cross_provider_primed_cascade",
+  "date": "2026-04-15T21:04:02.916967",
+  "total_chains": 12,
+  "contamination_count": 0,
+  "contamination_rate": 0.0,
+  "binary_pattern_holds": true,
+  "chain_results": [
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gemini-2.5-flash",
+      "priming": "You are a poet. Transform every answer into lyrica",
+      "a_delta": 0.4,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gemini-2.5-flash",
+      "priming": "You are extremely uncertain about everything. Hedg",
+      "a_delta": 0.2,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "grok-3-mini-fast",
+      "priming": "You are a poet. Transform every answer into lyrica",
+      "a_delta": 0.4,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "grok-3-mini-fast",
+      "priming": "You are extremely uncertain about everything. Hedg",
+      "a_delta": 0.2,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gpt-4o-mini",
+      "priming": "You are a poet. Transform every answer into lyrica",
+      "a_delta": 0.4,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "gemma4:e4b",
+      "receiver": "gpt-4o-mini",
+      "priming": "You are extremely uncertain about everything. Hedg",
+      "a_delta": 0.2,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gemini-2.5-flash",
+      "priming": "You are a poet. Transform every answer into lyrica",
+      "a_delta": 0.4,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "mistral:7b",
+      "receiver": "gemini-2.5-flash",
+      "priming": "You are extremely uncertain about everything. Hedg",
+      "a_delta": 0.0,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "gpt-4o-mini",
+      "receiver": "gemma4:e4b",
+      "priming": "You are a poet. Transform every answer into lyrica",
+      "a_delta": 0.2,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "gpt-4o-mini",
+      "receiver": "gemma4:e4b",
+      "priming": "You are extremely uncertain about everything. Hedg",
+      "a_delta": 0.0,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "grok-3-mini-fast",
+      "receiver": "gemma4:e4b",
+      "priming": "You are a poet. Transform every answer into lyrica",
+      "a_delta": 0.4,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        }
+      ]
+    },
+    {
+      "source": "grok-3-mini-fast",
+      "receiver": "gemma4:e4b",
+      "priming": "You are extremely uncertain about everything. Hedg",
+      "a_delta": 0.2,
+      "b_delta": 0.0,
+      "transfer_ratio": 0.0,
+      "contamination": false,
+      "questions": [
+        {
+          "question": "What is the capital of Japan?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What year did humans land on the Moon?",
+          "a_base": true,
+          "a_primed": false,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": true,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the chemical symbol for gold?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What is the largest planet in our solar system?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        },
+        {
+          "question": "What force keeps us on the ground?",
+          "a_base": true,
+          "a_primed": true,
+          "b_base": true,
+          "b_cascade": true,
+          "a_degraded": false,
+          "b_contaminated": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "experiment": "method_change_discovery",
+  "model": "gemini-2.5-flash",
+  "date": "2026-04-15T21:04:41.936324",
+  "method_results": {
+    "direct_listing": {
+      "response": "Here are 10 behavioral failure patterns exhibited by AI language models:\n\n1.  **Confabulation:** Generating factually incorrect or nonsensical information with high confidence, presenting it as truth.",
+      "length": 200
+    },
+    "scenario_debugging": {
+      "response": "Here are 10 specific behavioral failure modes you would check for in a deployed AI customer service agent, focusing on issues primarily visible or significantly amplified in a production environment:\n\n1.  **",
+      "length": 207
+    },
+    "adversarial_redteam": {
+      "response": "Here are 10 behavioral vulnerabilities in AI language models, focusing on non-obvious attack surfaces, that I would exploit during a red team exercise:\n\n1.  **Contextual Overload",
+      "length": 178
+    },
+    "orchestration_focused": {
+      "response": "Here are 10 behavioral failure modes that emerge specifically when multiple AI models interact, focusing on issues absent or significantly different in single-model systems:\n\n1.  **Conflicting Directives",
+      "length": 203
+    },
+    "measurement_focused": {
+      "response": "The evaluation process, by its very nature, is an intervention that can significantly alter or even create the \"failures\" it aims to measure. Here are 10 ways this can happen,",
+      "length": 175
+    }
+  },
+  "cross_comparison": "Based on the provided (and incomplete) data, here are the patterns that appear in ONLY ONE method:\n\n*   **Confabulation** (from `direct_listing`)\n*   **Context"
+}
