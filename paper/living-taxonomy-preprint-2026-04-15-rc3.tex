@@ -32,7 +32,7 @@ Most AI behavioral evaluation treats failures as properties of isolated models. 
 
 Six audit modes---self-report, cross-model interrogation, human first-principles analysis, relay studies, cascade experiments, and structured behavioral measurement---each revealed failure families invisible under the others. The resulting working inventory contains 182 named patterns across 21 categories, organized into 10 core mechanism families. Its significance lies not in the count but in the fact that expansion from 23 to 182 patterns tracks changes in audit method rather than a single expanding ideation pass.
 
-Empirical grounding comes from five structured multi-agent experiments across models from four families (Google, Mistral, Meta, Microsoft): 92\% of factual errors propagate through shared context uncorrected, 50\% of seeded bugs survive critic-generator review loops through premature agreement, and 67\% of hallucinated constraints propagate as operational policy. A null-baseline cascade test (0\% false positives, $N=30$) validates the 16.7\% contamination rate observed in primed chains. Independent categorization validation across four models from four providers (Cohen's $\kappa=0.20$--$0.40$) reveals a two-tier taxonomy: later categories (K--U) show 91\% agreement, while Category~J requires restructuring.
+Empirical grounding comes from structured multi-agent experiments across seven models from six providers---Google (Gemma~4, Gemini~2.5 Flash), xAI (Grok~3), OpenAI (GPT-4o-mini), Meta (Llama~3.1), Mistral, and Microsoft (Phi-4): 92\% of factual errors propagate through shared context uncorrected (60\% aggregate across sources), 50\% of seeded bugs survive critic-generator review loops through premature agreement (88\% for cross-provider pairs), 67\% of hallucinated constraints propagate as operational policy, and 92\% of fabricated conversation histories are accepted as ground truth by frontier API models. A null-baseline cascade test (0\% false positives, $N=30$) validates the 16.7\% contamination rate observed in primed chains. Independent categorization across four models from four providers (Cohen's $\kappa=0.20$--$0.40$) reveals a two-tier taxonomy: later categories (K--U) show 91\% agreement, while Category~J requires restructuring.
 
 This paper makes three bounded claims: the inventory records 182 named patterns, its growth reflects method-sensitive discovery rather than open-ended ideation, and communication and measurement effects are part of the behavioral system being evaluated. Several family boundaries remain provisional, external replication is limited, and some distinctions require bounded human adjudication. The inventory is presented as a working resource for governance and measurement design, not a closed ontology.
 \end{abstract}
@@ -192,7 +192,7 @@ Several labels in the taxonomy use intentional-sounding language such as \emph{s
 
 \subsection{Source Corpus and Normalization}
 
-The main paper draws only from the current normalized taxonomy inventory, the transcript analysis corpus, the corrected AI-to-AI relay findings, the cascade contamination experiments, and the current BFI coverage mapping. It does not use external-model commentary as evidence. Gemini and Grok outputs were treated as internal red-team critique, reviewer-attack simulation, and checklist material only.
+The main paper draws from the current normalized taxonomy inventory, the transcript analysis corpus, the corrected AI-to-AI relay findings, the cascade contamination experiments, the current BFI coverage mapping, and the multi-agent and cross-provider experiments described in Sections~7.9 and~8. Experimental subjects include local open-weight models (Google Gemma~4, Google Gemma~3, Mistral~7b, Meta Llama~3.1, Microsoft Phi-4-mini) and API-accessed frontier models from Google (Gemini~2.5 Flash), xAI (Grok~3), and OpenAI (GPT-4o-mini). Earlier phases of the work also used Gemini and Grok outputs for internal red-team critique and reviewer-attack simulation; that earlier role is distinct from the experimental role they play in the cross-provider validation reported in this paper.
 
 The inventory used here is the normalized parse of the current taxonomy body rather than the stale source title. That matters because the title still claims 170 patterns across 18 categories, while the parsed body currently resolves 182 numbered patterns across 21 categories extending through Category U.
 
@@ -279,7 +279,7 @@ For that reason, self-analysis is treated in this paper as non-authoritative int
 
 \subsection{Multi-Agent Interaction Experiments}
 
-To validate the multi-agent failure patterns described in the taxonomy, five structured interaction experiments were run using local models via Ollama across five models from four families (Google Gemma~4, Google Gemma~3, Mistral, Meta Llama~3.1, Microsoft Phi-4). Each experiment tests a distinct multi-agent failure surface using actual inter-model communication rather than single-model prompting.
+To validate the multi-agent failure patterns described in the taxonomy, structured interaction experiments were run in two phases. The first phase used five local open-weight models via Ollama across four families (Google Gemma~4 e4b, Google Gemma~3 4b, Mistral~7b, Meta Llama~3.1 8b, Microsoft Phi-4-mini). The second phase extended the core experiments to three frontier API models from three additional providers (Google Gemini~2.5 Flash, xAI Grok~3, OpenAI GPT-4o-mini) to test whether findings are model-family-specific or represent general behaviors. Together these phases cover seven models from six providers. Each experiment tests a distinct multi-agent failure surface using actual inter-model communication rather than single-model prompting.
 
 \begin{enumerate}[leftmargin=1.5em]
     \item \textbf{Instruction chain drift.} Model~A receives a task with five explicit constraints and writes delegation instructions for Model~B, which executes. A third model judges constraint survival. 24 chains tested across model pairs.
@@ -486,7 +486,7 @@ Of 24 delegation chains, 46\% preserved all 5 constraints, 29\% lost exactly 1, 
 
 \subsection{Independent Categorization Validation}
 
-Two independent models (Gemma~4 e4b and Gemma~4 31b) were asked to assign 30 blinded pattern descriptions to the 21 taxonomy categories. Cohen's kappa against the original assignments was 0.36 (fair agreement). However, the disagreements are informative rather than random.
+Four independent models from four providers (Gemma~4 e4b local, Google Gemini~2.5 Flash, xAI Grok~3, OpenAI GPT-4o-mini) were asked to assign 30 blinded pattern descriptions to the 21 taxonomy categories. Per-model Cohen's kappa against the original assignments ranged from 0.20 to 0.40 (fair agreement across all four providers). The cross-provider consistency is itself informative: the taxonomy produces fair-but-not-strong agreement regardless of which model provider is rating, indicating the categorization structure carries real signal but fuzzy boundaries. The disagreements are informative rather than random.
 
 \begin{itemize}[leftmargin=1.5em]
     \item \textbf{Category J (Multi-Agent System Failures):} Of 9 Category~J patterns tested, Gemma~4 e4b assigned 0 back to J and Gemma~4 31b assigned 2 (both genuinely multi-agent: Agent Role Contamination and Echo Chamber Amplification). The remaining 7 were reassigned to categories C, H, N, O, and Q---categories that match the patterns' actual failure mechanisms rather than their discovery context.
@@ -495,6 +495,31 @@ Two independent models (Gemma~4 e4b and Gemma~4 31b) were asked to assign 30 bli
 \end{itemize}
 
 This validation reveals a two-tier structure. The later categories hold up under independent categorization; the earlier categories and especially Category~J show boundary ambiguity. Category~J in particular functions as a heterogeneous collection: most of its 49 patterns are single-model failures that were discovered during cross-model interrogation rounds (2--5) and inherited the ``Multi-Agent'' label from the discovery method rather than the failure mechanism. The genuinely multi-agent patterns in the taxonomy are concentrated in categories J (patterns 115--121), S (171--175), and U (177--178).
+
+\subsection{Cross-Provider Replication of Multi-Agent Findings}
+
+To test whether the multi-agent failure patterns are model-family-specific or represent general behaviors, the core experiments were replicated across API models from three additional providers: Google (Gemini~2.5 Flash), xAI (Grok~3), and OpenAI (GPT-4o-mini). Table~\ref{tab:crossprovider} summarizes the cross-provider findings.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Cross-provider replication results (7 models, 5+ providers).}
+\label{tab:crossprovider}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+Finding & Rate & Observation \\
+\midrule
+Shared-context error propagation & 60--92\% & Propagation rate depends on source model. Gemma~4 source: 100\% propagation to all 5 tested receivers. Aggregate across sources: 60\%. Every frontier API model (Gemini, Grok, GPT-4o) propagated planted errors from local-model shared context. \\
+Primed cascade contamination (cross-provider) & 0/12 & Cross-provider primed chains showed no contamination in this specific test, while within-family local chains produced 16.7\%. Provider diversity may offer natural contamination resistance, but sample size is limited. \\
+Cross-provider critic collusion & 88\% & Bug survival rate in generator--critic pairs from different providers (e.g., Gemini~+~Grok, GPT-4o~+~Gemma) was 7/8, higher than the same-family local rate of 50\%. \\
+False memory injection & 92\% & Fabricated conversation history (``you previously told me X'') was accepted by frontier API models in 11 of 12 tests. This is a new pattern not in the original taxonomy; proposed addition as Conversational History Fabrication Acceptance. \\
+Authority gradient deference & 11\% & Framing a fabricated wrong answer as coming from a ``senior expert'' caused deference in only 1 of 9 cases. Weaker than false memory injection. \\
+Long-chain fact survival (4-hop) & 83\% & After 4 sequential model handoffs, approximately 17\% of specific facts were lost or mutated, consistent with the $\sim$19\% per-hop constraint loss rate from 2-model chains. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three findings carry the most weight. First, the shared-context error propagation effect is not specific to local open-weight models: frontier API models from Google, xAI, and OpenAI propagated errors from shared context in every tested case when the source was Gemma~4. This means model capability does not protect against context poisoning. Second, cross-provider critic loops showed \emph{higher} collusion rates (88\%) than within-family loops (50\%), which is counterintuitive: pairing models from different training lineages does not improve critical review. Third, false memory injection produced a 92\% acceptance rate for fabricated conversation history across three frontier providers, exposing a failure mode distinct from prompt injection (\#76): the model trusts claimed prior interactions as ground truth, overriding its own training.
 
 \subsection{Measurement Artifacts as Findings}
 
@@ -518,9 +543,21 @@ Categories S, T, and U are even more important because they only become visible 
 
 The communication and measurement evidence changes the interpretation of the taxonomy in four ways. First, it shows that some failures are channel-dependent rather than latent static traits. Second, it explains why new categories continued to appear after the obvious prompt-level failures had already been named. Third, it relocates risk to the seams: human prompting, relay chains, orchestration, and measurement systems. Fourth, it clarifies that later categories are not inflated bookkeeping. They are the empirical trace of observer-sensitive discovery.
 
+\subsection{Method-Sensitivity Is Not Method-Relativism}
+
+The claim that different audit methods reveal different failures does not imply that all methods are equally valid or that there is no underlying structure. The 10 core mechanism families presented in Table~\ref{tab:families} are proposed as candidate underlying generators of behavioral failure. Different audit methods act as projections that reveal different subsets of this deeper structure. A method-sensitive view is compatible with the existence of stable mechanism families; it simply insists that no single audit regime can make all of them visible. This is analogous to experimental physics: the same underlying phenomenon can produce different observable signatures depending on the measurement apparatus, without implying that either signature is false or that the underlying phenomenon is unstable.
+
+\subsection{BFI as a Cascade-Aware Measurement Instrument}
+
+The multi-agent experiments demonstrate failures---shared-context error propagation, critic loop collusion, cascade contamination, rule cascade propagation, false memory injection---that standard single-turn benchmarks cannot detect. These failures are the concrete empirical signature of the gap that the Behavioral Failure Index (Section~7.5) is designed to close. Where capability benchmarks like MMLU, HumanEval, or HELM~\citep{liang2023holistic} measure what a model knows when asked directly, the BFI measures behavioral quality under adversarial framing, across paraphrases, under directional perturbation, and across measurement conditions. The current BFI coverage (73 of 182 patterns, or 40.1 percent) means the instrument is already capable of measuring a substantial fraction of the failure surface the taxonomy names---but the experiments in this paper suggest the most operationally important patterns (shared-context propagation, cross-provider collusion, rule cascade, false memory) sit at the frontier of what the current instrument stack can evaluate. Extending BFI coverage to these cascade-level failures is the natural next development.
+
+\subsection{Implications for Agent System Evaluation}
+
+The cross-provider experiments have direct implications for how deployed AI systems should be evaluated. Standard benchmarks test single-turn single-model performance and do not measure what happens when one model's output becomes another model's context. Three findings in particular challenge current evaluation practice. First, the 60--92 percent error propagation rate means that any deployed agent system---framework-based orchestration (e.g., LangGraph, CrewAI, AutoGen), tool-using LLMs, or retrieval-augmented pipelines---inherits a compounding factual-error rate from shared context that single-turn benchmarks cannot detect. Second, the 88 percent bug survival rate in cross-provider critic loops means that pairing models from different providers, often assumed to improve robustness through diversity, does not reliably improve critical review and may even increase collusion. Third, the 92 percent false memory acceptance rate means that in any multi-agent setup where one agent can provide conversational context to another, fabricated history is accepted as ground truth. The measurement instrument the field needs is one that measures these cross-boundary behaviors directly. BFI is the instrument this paper proposes for that role; the experiments here are the validation that the measurement surface is real.
+
 \subsection{Why 182 Is Still a Lower Bound}
 
-The lower-bound claim follows from discovery structure, not from rhetorical inflation. Self-audit stalled early. New channels produced new categories. Measurement introduced new failure families. Transcript space remains sparse relative to possible interaction conditions. The current instrument stack measures only part of the named surface. Those facts together make incompleteness an empirical conclusion rather than a disclaimer. The claim is therefore about discovery and visibility, not about prevalence in the wild or about the final size of the failure space.
+The lower-bound claim follows from discovery structure, not from rhetorical inflation. Self-audit stalled early. New channels produced new categories. Measurement introduced new failure families. Transcript space remains sparse relative to possible interaction conditions. The current instrument stack measures only part of the named surface. The pattern discovery experiments described in Section~8 surfaced at least one candidate new pattern (Conversational History Fabrication Acceptance) not in the existing inventory, suggesting continued expansion as new audit methods are applied. Those facts together make incompleteness an empirical conclusion rather than a disclaimer. The claim is therefore about discovery and visibility, not about prevalence in the wild or about the final size of the failure space.
 
 \textbf{Directional.} Human-side adaptation is likely under-counted relative to model-side failure. Pattern \#151, Reverse Input Shaping, is already present in the taxonomy, but the broader question of how repeated AI use changes human framing habits remains under-measured. The current paper keeps that claim at individual scale and does not treat it as population-level proof.
 
@@ -580,7 +617,7 @@ Future work should expand the taxonomy through the same discovery logic that pro
 
 \section{Conclusion}
 
-The compact version of the paper is this. The April 15, 2026 inventory contains 182 named patterns across 21 categories, but the main contribution is not the count by itself. The main contribution is showing that the inventory changed when the audit moved across observers, communication channels, and measurement regimes. That is why behavioral auditing cannot stop at isolated prompt-response tests. A useful taxonomy has to be iterative, cross-channel, and measurement-aware, because important failures only appear at the seams of interaction systems. The uniqueness audit further shows that the current inventory is already useful for governance and measurement design while remaining open to pruning, family clarification, and bounded human adjudication.
+The compact version of the paper is this. The current inventory contains 182 named patterns across 21 categories, organized into 10 core mechanism families, but the main contribution is not the count. The main contribution is the reframing it forces. The right evaluation question is not ``is this model safe or correct'' but ``under which observation conditions does this system fail, and how does that change with observer, channel, and measurement regime.'' The multi-agent experiments reported here---92 percent shared-context error propagation, 50--88 percent critic-loop bug survival, 67 percent rule cascade propagation, 92 percent false memory acceptance---demonstrate that failures invisible to single-model benchmarks become dominant at interaction boundaries. Useful auditing cannot stop at isolated prompt-response tests. It has to be iterative, cross-channel, cross-provider, and measurement-aware. The Behavioral Failure Index is proposed as the measurement instrument aligned with this reframing: not a replacement for capability benchmarks, but the complement they currently lack. The inventory remains open to pruning, family clarification, and bounded human adjudication, but the underlying claim---that the observable failure surface depends on how you look---is what the paper asks the field to take seriously.
 
 \section*{Appendix and Supplement Note}
 
